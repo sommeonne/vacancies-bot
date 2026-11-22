@@ -4,6 +4,7 @@ from pathlib import Path
 import itertools
 from dataclasses import fields
 
+from vacancies_bot.dedupe import Card
 from vacancies_bot.models import Classified, Level, Reject, Role, Vacancy
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -52,3 +53,8 @@ def make_classified(**overrides) -> Classified:
         stack_match=overrides.get("stack_match", False),
         reject=None if reject is None else Reject(reject),
     )
+
+
+def card(**overrides) -> Card:
+    links = overrides.pop("links", [("DOU", "https://jobs.dou.ua/companies/x/vacancies/1/")])
+    return Card(item=make_classified(**overrides), links=links)
