@@ -17,6 +17,7 @@ EMPTY_RSS = '<?xml version="1.0"?><rss version="2.0"><channel><title>x</title></
 class FakeFetch:
     def __init__(self):
         self.urls: list[str] = []
+        self.kwargs: list[dict] = []
         self.overrides: dict[str, str] = {}
         self.failures: list[tuple[str, Exception]] = []
         self.mapping = {
@@ -38,8 +39,9 @@ class FakeFetch:
     def fail_prefix(self, prefix: str, exc: Exception) -> None:
         self.failures.append((prefix, exc))
 
-    def __call__(self, url: str) -> str:
+    def __call__(self, url: str, **kwargs) -> str:
         self.urls.append(url)
+        self.kwargs.append(kwargs)
         for prefix, exc in self.failures:
             if url.startswith(prefix):
                 raise exc
@@ -132,7 +134,7 @@ def test_send_brief_failure_on_second_part_keeps_state():
         sent.append(text)
 
     with pytest.raises(TelegramError):
-        send_brief(s, flaky, NOW)
+        send_brief(s, flaky, NOW, sleep=lambda x: None)
     assert len(sent) == 1 and s == before and s.last_brief_date is None
 
 
@@ -186,8 +188,8 @@ def _setup_main(monkeypatch, tmp_path, fake_fetch, now_utc, force):
     monkeypatch.setattr(pipeline, "STATE_PATH", tmp_path / "state.json")
     monkeypatch.setattr(vacancies_bot.http, "fetch", fake_fetch)
     monkeypatch.setattr(pipeline.telegram, "send", lambda token, chat, text: sent.append(text))
-    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
-    monkeypatch.setenv("TELEGRAM_CHAT_ID", "c")
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "tok-SECRET")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "chat-SECRET")
     if force:
         monkeypatch.setenv("FORCE_BRIEF", "1")
     else:
@@ -247,3 +249,154 @@ def test_collect_new_id_resets_frozen_clock(fake_fetch):
     collect(s, fake_fetch, _days_later(3), sleep=lambda x: None)
     assert s.last_new["dou"] == "2026-11-25"
     assert "DOU: no new vacancies for 3 days — check the feed" not in s.warnings
+
+
+_DJ_ITEM = ("<item><title>QA Automation Engineer (Middle)</title><link>https://djinni.co/jobs/{n}-qa/</link>"
+            "<description>&lt;p&gt;Playwright&lt;/p&gt;</description><pubDate>Sun, 22 Nov 2026 12:00:45 +0200</pubDate>"
+            "<guid>https://djinni.co/jobs/{n}-qa/</guid><category>QA Automation</category></item>")
+
+
+def _djinni_feed(count):
+    return ('<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>'
+            + "".join(_DJ_ITEM.format(n=n) for n in range(1, count + 1)) + "</channel></rss>")
+
+
+def test_collect_stops_fetching_pages_after_three_failures(fake_fetch):
+    feed = _djinni_feed(5)
+    fake_fetch.mapping[DJINNI_FEEDS["QA"]] = feed
+    fake_fetch.mapping[DJINNI_FEEDS["QA Automation"]] = feed
+    page_urls = []
+
+    def fetch_page(url):
+        page_urls.append(url)
+        raise FetchError("timeout")
+
+    s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None, fetch_page=fetch_page)
+    assert page_urls == [f"https://djinni.co/jobs/{n}-qa/" for n in (1, 2, 3)]
+    assert "Djinni: 5 vacancy page(s) could not be read" in s.warnings
+    assert len([c for c in s.pending if c.vacancy.source == "djinni"]) == 5
+
+
+def test_collect_failure_streak_resets_on_success(fake_fetch):
+    feed = _djinni_feed(5)
+    fake_fetch.mapping[DJINNI_FEEDS["QA"]] = feed
+    fake_fetch.mapping[DJINNI_FEEDS["QA Automation"]] = feed
+    page_urls = []
+
+    def fetch_page(url):
+        page_urls.append(url)
+        if url.endswith(("/2-qa/", "/3-qa/")):
+            raise FetchError("timeout")
+        return read_fixture("djinni_detail.html")
+
+    s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None, fetch_page=fetch_page)
+    assert len(page_urls) == 5
+    assert "Djinni: 2 vacancy page(s) could not be read" in s.warnings
+
+
+def test_collect_stores_no_description_in_pending(fake_fetch):
+    s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None)
+    assert s.pending and all(c.vacancy.description == "" for c in s.pending)
+
+
+_DOU_ITEM = ("<item><title>{title}</title><link>https://jobs.dou.ua/companies/c{n}/vacancies/{n}/</link>"
+             "<description>&lt;p&gt;Playwright&lt;/p&gt;</description><pubDate>Sun, 22 Nov 2026 12:00:45 +0200</pubDate>"
+             "<guid>https://jobs.dou.ua/companies/c{n}/vacancies/{n}/</guid></item>")
+
+
+def _dou_feed(titles):
+    return ('<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>'
+            + "".join(_DOU_ITEM.format(title=t, n=100 + i) for i, t in enumerate(titles)) + "</channel></rss>")
+
+
+def test_collect_warns_when_most_dou_items_have_no_company(fake_fetch):
+    fake_fetch.mapping[DOU_FEEDS["all"]] = _dou_feed(["QA Engineer Middle"] * 3)
+    s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None)
+    assert "DOU: 3 new vacancies without a company — the site format may have changed" in s.warnings
+
+
+def test_collect_no_company_warning_for_a_single_item(fake_fetch):
+    titles = ["QA Engineer Middle"] + [f"QA Engineer Middle в Firm{i}, Київ" for i in range(5)]
+    fake_fetch.mapping[DOU_FEEDS["all"]] = _dou_feed(titles)
+    s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None)
+    assert not any("without a company" in w for w in s.warnings)
+
+
+def _many_pending():
+    s = State()
+    s.pending = [make_classified(title=f"QA Engineer {i} " + "x" * 120, company=f"Company {i}", role="manual",
+                                 level="middle", location="Remote") for i in range(60)]
+    return s
+
+
+def test_send_brief_pauses_between_parts_only():
+    pauses, sent = [], []
+    send_brief(_many_pending(), sent.append, NOW, sleep=pauses.append)
+    assert len(sent) >= 2 and pauses == [1.0] * (len(sent) - 1)
+    pauses.clear(); sent.clear()
+    send_brief(State(), sent.append, NOW, sleep=pauses.append)
+    assert len(sent) == 1 and pauses == []
+
+
+def test_send_brief_remembers_keys_of_merged_cards():
+    s = State()
+    s.pending = [
+        make_classified(source="dou", title="QA Engineer", company="Acme"),
+        make_classified(source="djinni", title="QA Engineers", company="Acme"),
+    ]
+    send_brief(s, lambda text: None, NOW, sleep=lambda x: None)
+    assert {"acme|qa engineer", "acme|qa engineers"} <= set(s.shown_keys)
+
+
+def test_collect_rejects_after_detail_page_shows_long_experience(fake_fetch):
+    fake_fetch.override("https://djinni.co/jobs/859264-qa-automation-engineer-middle/",
+                        read_fixture("djinni_detail.html").replace('"monthsOfExperience":24.0',
+                                                                   '"monthsOfExperience":72'))
+    s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None)
+    assert not any(c.vacancy.id == "djinni:859264" for c in s.pending)
+    assert s.counts.get("over_4_years") == 1
+
+
+def test_run_keeps_collected_state_when_send_fails(tmp_path, fake_fetch):
+    def boom(text):
+        raise TelegramError("boom")
+
+    path = tmp_path / "state.json"
+    with pytest.raises(TelegramError):
+        run(path, fake_fetch, boom, NOW)
+    saved = load(path)
+    assert {c.vacancy.id for c in saved.pending} >= {"dou:376288", "djinni:859264"}
+    assert "dou:376288" in saved.seen and saved.last_brief_date is None
+
+
+def test_run_hides_a_repost_with_a_new_id_on_the_next_day(tmp_path, fake_fetch):
+    fake_fetch.mapping[DJINNI_FEEDS["QA"]] = EMPTY_RSS
+    fake_fetch.mapping[DJINNI_FEEDS["QA Automation"]] = EMPTY_RSS
+    path = tmp_path / "state.json"
+    sent = []
+    fake_fetch.mapping[DOU_FEEDS["all"]] = _dou_feed(["QA Engineer Middle в Acme, Київ"])
+    fake_fetch.mapping[DOU_FEEDS["1-3"]] = EMPTY_RSS
+    run(path, fake_fetch, sent.append, NOW)
+    assert "Acme" in sent[0]
+    fake_fetch.mapping[DOU_FEEDS["all"]] = _dou_feed(["x", "QA Engineer Middle в Acme, Київ"]).replace(
+        "vacancies/100/", "vacancies/999/")
+    run(path, fake_fetch, sent.append, _days_later(1))
+    assert len(sent) == 2 and "Acme" not in sent[1] and "1 reposts" in sent[1]
+
+
+def test_main_prints_summary_without_secrets(monkeypatch, tmp_path, fake_fetch, capsys):
+    fake_fetch.fail_prefix("https://jobs.dou.ua/", FetchError("HTTP 500"))
+    main, sent = _setup_main(monkeypatch, tmp_path, fake_fetch, NOW, False)
+    assert main() == 0
+    out = capsys.readouterr().out
+    assert "New vacancies this run:" in out and "Pending:" in out and "Rejected:" in out
+    assert "Warning: DOU: could not read feed all (HTTP 500)" in out
+    assert "Brief sent: 1 part(s)" in out
+    assert "tok-SECRET" not in out and "chat-SECRET" not in out
+
+
+def test_main_fetches_detail_pages_without_retries(monkeypatch, tmp_path, fake_fetch):
+    main, sent = _setup_main(monkeypatch, tmp_path, fake_fetch, NOW, False)
+    main()
+    page_calls = [kw for url, kw in zip(fake_fetch.urls, fake_fetch.kwargs) if "/jobs/859264" in url]
+    assert page_calls and all(kw == {"retries": 0, "timeout": 15} for kw in page_calls)

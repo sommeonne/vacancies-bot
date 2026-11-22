@@ -1,5 +1,5 @@
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 
 from vacancies_bot.classify import LEVEL_PATTERN
@@ -17,6 +17,7 @@ _NON_WORD = re.compile(r"[^\w+#]+")
 class Card:
     item: Classified  # the item whose data the card shows
     links: list[tuple[str, str]]  # ("DOU", url), ("Djinni", url); DOU first
+    keys: list[str] = field(default_factory=list)  # card_key of every merged member that has one
 
 
 def _words(text: str) -> list[str]:
@@ -83,5 +84,6 @@ def build_cards(
             ((SITE_LABELS[m.vacancy.source], m.vacancy.url, SITE_ORDER[m.vacancy.source]) for m in members),
             key=lambda link: link[2],
         )
-        cards.append(Card(item=_best(members), links=[(label, url) for label, url, _ in links]))
+        keys = [k for k in (card_key(m) for m in members) if k is not None]
+        cards.append(Card(item=_best(members), links=[(label, url) for label, url, _ in links], keys=keys))
     return cards, duplicates, reposts

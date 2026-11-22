@@ -1,7 +1,7 @@
 name: bot
 on:
   schedule:
-    - cron: "0 0,3,6,7,9,12,15,18,21 * * *"   # every 3 h + 07:00 UTC so 09:00 Kyiv is covered in winter (UTC+2) and summer (UTC+3)
+    - cron: "7 0,3,6,7,9,12,15,18,21 * * *"   # every 3 h at minute 7 (less delay than minute 0); 06:07 UTC = 09:07 Kyiv in summer (UTC+3), 07:07 UTC = 09:07 Kyiv in winter (UTC+2)
   workflow_dispatch:
     inputs:
       force_brief:

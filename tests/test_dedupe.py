@@ -105,3 +105,10 @@ def test_plus_and_hash_are_kept_in_titles():
 def test_make_classified_rejects_unknown_keyword():
     with pytest.raises(TypeError):
         make_classified(stak=["Python"])
+
+
+def test_card_keys_hold_every_merged_member_key():
+    dou = make_classified(source="dou", title="QA Engineer", company="Acme")
+    dj = make_classified(source="djinni", title="QA Engineers", company="Acme")
+    (card,), _, _ = build_cards([dou, dj], {})
+    assert sorted(card.keys) == ["acme|qa engineer", "acme|qa engineers"]

@@ -1,3 +1,4 @@
+import functools
 import os
 import sys
 import time
@@ -9,7 +10,7 @@ from zoneinfo import ZoneInfo
 from vacancies_bot import http, telegram
 from vacancies_bot.brief import render
 from vacancies_bot.classify import classify
-from vacancies_bot.dedupe import build_cards, card_key
+from vacancies_bot.dedupe import build_cards
 from vacancies_bot.http import FetchError
 from vacancies_bot.sources import dou, djinni
 from vacancies_bot.state import State, load, prune, save
@@ -18,6 +19,9 @@ KYIV = ZoneInfo("Europe/Kyiv")
 BRIEF_HOUR = 9
 MAX_AGE_DAYS = 3
 FROZEN_DAYS = 3
+MAX_PAGE_FAILURES = 3
+MIN_NO_COMPANY = 3
+PART_DELAY_S = 1.0
 DETAIL_DELAY_S = 1.0
 STATE_PATH = Path("state/state.json")
 
@@ -32,7 +36,11 @@ def collect(
     fetch: Callable[[str], str],
     now: datetime,
     sleep: Callable[[float], None] = time.sleep,
-) -> None:
+    fetch_page: Callable[[str], str] | None = None,
+) -> int:
+    """Collect new vacancies into `state`. Returns how many IDs were new."""
+    fetch_page = fetch_page or fetch
+    page_failures = 0  # consecutive
     today = now.astimezone(KYIV).date()
     dou_items, dou_warnings = dou.collect(fetch)
     djinni_items, djinni_warnings = djinni.collect_feeds(fetch)
@@ -40,29 +48,39 @@ def collect(
     pages_read = 0
     unreadable = 0
     new_sources: set[str] = set()
+    new_count = 0
+    accepted = {"dou": 0, "djinni": 0}
+    no_company = {"dou": 0, "djinni": 0}
     for vacancy in dou_items + djinni_items:
         if vacancy.id in state.seen:
             continue
         state.seen[vacancy.id] = today.isoformat()
         new_sources.add(vacancy.source)
+        new_count += 1
         if now - vacancy.published > timedelta(days=MAX_AGE_DAYS):
             continue
         item = classify(vacancy)
         if vacancy.source == "djinni" and item.reject is None:
-            if pages_read:
-                sleep(DETAIL_DELAY_S)
-            pages_read += 1
-            try:
-                detail = djinni.parse_detail(fetch(vacancy.url))
-                if detail is not None:
-                    djinni.apply_detail(vacancy, detail)
-                    item = classify(vacancy)
-            except Exception:  # any failure on one page must not stop the run
-                detail = None
+            detail = None
+            if page_failures < MAX_PAGE_FAILURES:
+                if pages_read:
+                    sleep(DETAIL_DELAY_S)
+                pages_read += 1
+                try:
+                    detail = djinni.parse_detail(fetch_page(vacancy.url))
+                    if detail is not None:
+                        djinni.apply_detail(vacancy, detail)
+                        item = classify(vacancy)
+                except Exception:  # any failure on one page must not stop the run
+                    detail = None
+                page_failures = 0 if detail is not None else page_failures + 1
             if detail is None:
                 unreadable += 1
         if item.reject is None:
+            vacancy.description = ""  # not needed after classification; keeps the state file small
             state.pending.append(item)
+            accepted[vacancy.source] += 1
+            no_company[vacancy.source] += vacancy.company is None
         else:
             state.counts[item.reject.value] = state.counts.get(item.reject.value, 0) + 1
     for source, label, source_warnings in (
@@ -75,30 +93,44 @@ def collect(
         read_failed = any("could not read feed" in w or "not valid RSS" in w for w in source_warnings)
         if not read_failed and (today - date.fromisoformat(state.last_new[source])).days >= FROZEN_DAYS:
             warnings.append(f"{label}: no new vacancies for {FROZEN_DAYS} days — check the feed")
+    for source, label in (("dou", "DOU"), ("djinni", "Djinni")):
+        n = no_company[source]
+        if n >= MIN_NO_COMPANY and n * 2 >= accepted[source]:
+            warnings.append(f"{label}: {n} new vacancies without a company — the site format may have changed")
     if unreadable:
         warnings.append(f"Djinni: {unreadable} vacancy page(s) could not be read")
     for warning in warnings:
         if warning not in state.warnings:
             state.warnings.append(warning)
     prune(state, today)
+    return new_count
 
 
-def send_brief(state: State, send: Callable[[str], None], now: datetime) -> None:
+def send_brief(
+    state: State,
+    send: Callable[[str], None],
+    now: datetime,
+    sleep: Callable[[float], None] = time.sleep,
+) -> int:
+    """Send the brief and reset the state. Returns the number of parts sent."""
     today = now.astimezone(KYIV).date()
     cards, duplicates, reposts = build_cards(state.pending, state.shown_keys)
     counts = dict(state.counts)
     counts["duplicates"] = duplicates
     counts["reposts"] = reposts
-    for part in render(cards, counts, state.warnings, today):
+    parts = render(cards, counts, state.warnings, today)
+    for number, part in enumerate(parts):
+        if number:
+            sleep(PART_DELAY_S)
         send(part)
     for c in cards:
-        key = card_key(c.item)
-        if key is not None:
+        for key in c.keys:
             state.shown_keys[key] = today.isoformat()
     state.pending = []
     state.counts = {}
     state.warnings = []
     state.last_brief_date = today.isoformat()
+    return len(parts)
 
 
 def run(
@@ -107,13 +139,22 @@ def run(
     send: Callable[[str], None],
     now: datetime,
     force_brief: bool = False,
+    fetch_page: Callable[[str], str] | None = None,
 ) -> None:
     state = load(state_path)
-    collect(state, fetch, now)
+    new_count = collect(state, fetch, now, fetch_page=fetch_page)
     save(state, state_path)
+    print(f"New vacancies this run: {new_count}")
+    print(f"Pending: {len(state.pending)}")
+    print("Rejected: " + (", ".join(f"{k}={v}" for k, v in sorted(state.counts.items())) or "none"))
+    for warning in state.warnings:
+        print(f"Warning: {warning}")
     if force_brief or should_send_brief(now, state.last_brief_date):
-        send_brief(state, send, now)
+        parts = send_brief(state, send, now)
         save(state, state_path)
+        print(f"Brief sent: {parts} part(s)")
+    else:
+        print("Brief not due")
 
 
 def main() -> int:
@@ -129,5 +170,6 @@ def main() -> int:
         lambda text: telegram.send(token, chat_id, text),
         datetime.now(KYIV),
         force_brief=os.environ.get("FORCE_BRIEF") == "1",
+        fetch_page=functools.partial(http.fetch, retries=0, timeout=15),
     )
     return 0

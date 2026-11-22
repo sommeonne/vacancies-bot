@@ -100,3 +100,41 @@ def test_timeout_does_not_leak_token(monkeypatch):
     with pytest.raises(TelegramError) as info:
         send("SECRET", "1", "x")
     assert "SECRET" not in str(info.value)
+
+
+def _retry_post(responses):
+    calls = []
+
+    def post(url, body):
+        calls.append(body)
+        return responses[len(calls) - 1]
+
+    return post, calls
+
+
+def test_send_retries_once_on_429():
+    post, calls = _retry_post([
+        {"ok": False, "error_code": 429, "description": "Too Many Requests", "parameters": {"retry_after": 2}},
+        {"ok": True},
+    ])
+    pauses = []
+    send("T", "1", "x", post=post, sleep=pauses.append)
+    assert len(calls) == 2 and pauses == [2]
+
+
+def test_send_raises_when_429_repeats():
+    too_many = {"ok": False, "error_code": 429, "description": "Too Many Requests: SECRET",
+                "parameters": {"retry_after": 1}}
+    post, calls = _retry_post([too_many, too_many])
+    with pytest.raises(TelegramError) as info:
+        send("SECRET", "1", "x", post=post, sleep=lambda s: None)
+    assert len(calls) == 2 and "SECRET" not in str(info.value)
+
+
+def test_send_does_not_wait_for_long_retry_after():
+    post, calls = _retry_post([
+        {"ok": False, "error_code": 429, "description": "Too Many Requests", "parameters": {"retry_after": 31}}])
+    pauses = []
+    with pytest.raises(TelegramError):
+        send("T", "1", "x", post=post, sleep=pauses.append)
+    assert len(calls) == 1 and pauses == []
