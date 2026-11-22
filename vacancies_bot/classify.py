@@ -9,6 +9,7 @@ _LEVEL_WORDS: dict[str, tuple[str, ...]] = {
     "senior": (
         "senior", "сеньйор", "старший", "lead", "лід", "провідний", "ведучий",
         "головний", "head", "principal", "staff", "architect", "manager", "менеджер",
+        "director", "директор", "керівник", "сеньор",
     ),
 }
 
