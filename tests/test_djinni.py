@@ -118,3 +118,17 @@ def test_collect_feeds_reports_malformed_items_and_keeps_good_ones():
     vacancies, warnings = collect_feeds(fake_fetch)
     assert [v.id for v in vacancies] == ["djinni:1"]
     assert warnings == ["Djinni: feed QA skipped 1 malformed item(s)"]
+
+
+def test_parse_detail_nan_months_is_ignored():
+    html = _detail_with('{"@type":"JobPosting","experienceRequirements":{"monthsOfExperience":NaN}}')
+    assert parse_detail(html).years is None
+
+
+def test_parse_detail_huge_integer_is_ignored():
+    html = _detail_with('{"@type":"JobPosting","experienceRequirements":{"monthsOfExperience":' + "9" * 400 + "}}")
+    assert parse_detail(html).years is None
+
+
+def test_parse_detail_deeply_nested_json_is_none():
+    assert parse_detail(_detail_with("[" * 100000)) is None

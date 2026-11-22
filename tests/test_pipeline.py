@@ -203,3 +203,15 @@ def test_main_force_brief_sends_before_nine(monkeypatch, tmp_path, fake_fetch):
 def test_main_without_force_brief_waits_for_nine(monkeypatch, tmp_path, fake_fetch):
     main, sent = _setup_main(monkeypatch, tmp_path, fake_fetch, datetime(2026, 1, 15, 6, 30, tzinfo=UTC), False)
     assert main() == 0 and sent == []
+
+
+def test_collect_survives_unexpected_detail_exception(fake_fetch, monkeypatch):
+    import vacancies_bot.pipeline as pipeline
+
+    def boom(html):
+        raise RuntimeError("unexpected")
+
+    monkeypatch.setattr(pipeline.djinni, "parse_detail", boom)
+    s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None)
+    assert any(c.vacancy.id == "djinni:859264" for c in s.pending)
+    assert "Djinni: 1 vacancy page(s) could not be read" in s.warnings

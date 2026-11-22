@@ -51,13 +51,13 @@ def collect(
             pages_read += 1
             try:
                 detail = djinni.parse_detail(fetch(vacancy.url))
-            except FetchError:
+                if detail is not None:
+                    djinni.apply_detail(vacancy, detail)
+                    item = classify(vacancy)
+            except Exception:  # any failure on one page must not stop the run
                 detail = None
             if detail is None:
                 unreadable += 1
-            else:
-                djinni.apply_detail(vacancy, detail)
-                item = classify(vacancy)
         if item.reject is None:
             state.pending.append(item)
         else:

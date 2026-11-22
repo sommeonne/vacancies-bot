@@ -1,4 +1,5 @@
 import json
+import math
 import re
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
@@ -69,7 +70,7 @@ def _find_job_posting(html_text: str) -> dict | None:
     for block in _JSONLD.findall(html_text):
         try:
             data = json.loads(block)
-        except ValueError:
+        except (ValueError, RecursionError):
             continue
         for obj in data if isinstance(data, list) else [data]:
             if isinstance(obj, dict) and obj.get("@type") == "JobPosting":
@@ -80,7 +81,13 @@ def _find_job_posting(html_text: str) -> dict | None:
 def _number(value) -> int | float | None:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
-    return int(value) if float(value).is_integer() else value
+    try:
+        as_float = float(value)
+    except OverflowError:
+        return None
+    if not math.isfinite(as_float):
+        return None
+    return int(value) if as_float.is_integer() else value
 
 
 def _salary(base) -> str | None:
