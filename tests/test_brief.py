@@ -60,7 +60,7 @@ def test_render_splits_long_brief_between_cards():
 def test_render_years_formats():
     def line(years):
         (msg,) = render([card(role="manual", years=years, location="Remote")], {}, [], date(2026, 11, 23))
-        return msg.split("\n")[4]
+        return next(l for l in msg.split("\n") if l.startswith("   ") and "<a" not in l)
 
     assert line((2.0, 2.0)) == "   Remote · 2 yrs"
     assert line((1, 3)) == "   Remote · 1–3 yrs"
@@ -95,3 +95,36 @@ def test_render_footer_order_and_english_dates():
     (msg,) = render([], counts, [], date(2026, 11, 23))
     assert msg.endswith("Filtered out: 5 senior/lead · 3 junior manual · 2 over 4 yrs · 1 trainee/intern · 6 duplicates · 4 reposts")
     assert msg.startswith("🧪 QA vacancies · Mon 23 Nov")
+
+
+def test_render_other_stack_lines_are_consecutive():
+    a = card(title="A", role="sdet", stack=["Java"])
+    b = card(title="B", role="automation", stack=["Python"])
+    (msg,) = render([a, b], {}, [], date(2026, 11, 23))
+    lines = msg.split("\n")
+    i = lines.index("<b>Other stacks (2)</b>")
+    assert lines[i + 1].startswith("· ") and lines[i + 2].startswith("· ")
+    assert lines[i + 3] == ""
+
+
+def test_render_other_stack_section_splits_between_lines():
+    cards = [card(title=f"SDET {i} " + "x" * 150, role="sdet", stack=["Java"],
+                  links=[("DOU", f"https://jobs.dou.ua/companies/foo/vacancies/{i}/")]) for i in range(60)]
+    parts = render(cards, {}, [], date(2026, 11, 23))
+    assert len(parts) > 1 and all(len(p) <= MAX_LEN for p in parts)
+    for i in range(60):
+        part = next(p for p in parts if f"SDET {i} " in p)
+        assert f"vacancies/{i}/" in part
+
+
+def test_render_truncates_huge_fields():
+    big = card(title="T" * 5000, company="C" * 5000, role="manual", stack=["S" * 5000])
+    other = card(title="O" * 5000, role="sdet", stack=["S" * 5000])
+    parts = render([big, other], {}, ["W" * 5000], date(2026, 11, 23))
+    assert all(len(p) <= MAX_LEN for p in parts)
+    assert "T" * 199 + "…" in parts[0] and "W" * 299 + "…" in parts[0]
+
+
+def test_render_truncates_before_escaping():
+    (msg,) = render([card(title="&" * 300, role="manual")], {}, [], date(2026, 11, 23))
+    assert "&amp;" * 199 + "…</b>" in msg

@@ -6,6 +6,8 @@ from vacancies_bot.dedupe import Card
 from vacancies_bot.models import Level, Role
 
 MAX_LEN = 4096
+MAX_FIELD = 200  # longest title, company, location, salary or stack text
+MAX_WARNING = 300
 
 _WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 _MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
@@ -25,7 +27,9 @@ _FOOTER_LABELS = (
 )
 
 
-def _text(value: str) -> str:
+def _text(value: str, limit: int = MAX_FIELD) -> str:
+    if len(value) > limit:
+        value = value[: limit - 1] + "…"
     return escape(value, quote=False)
 
 
@@ -88,12 +92,13 @@ def _footer(counts: dict[str, int]) -> str:
     return "Filtered out: " + (" · ".join(parts) if parts else "none")
 
 
-def _pack(blocks: list[str]) -> list[str]:
+def _pack(blocks: list[tuple[str, str]]) -> list[str]:
+    """Pack (separator, text) blocks greedily; the separator is dropped at a message start."""
     messages: list[str] = []
     current = ""
-    for block in blocks:
-        if current and len(current) + 2 + len(block) <= MAX_LEN:
-            current += "\n\n" + block
+    for separator, block in blocks:
+        if current and len(current) + len(separator) + len(block) <= MAX_LEN:
+            current += separator + block
         else:
             if current:
                 messages.append(current)
@@ -105,13 +110,13 @@ def _pack(blocks: list[str]) -> list[str]:
 def render(cards: list[Card], counts: dict[str, int], warnings: list[str], day: date) -> list[str]:
     day_text = f"{_WEEKDAYS[day.weekday()]} {day.day} {_MONTHS[day.month - 1]}"
     total = f"{len(cards)} new" if cards else "no new vacancies"
-    header = "\n".join([f"🧪 QA vacancies · {day_text} · {total}"] + [f"⚠️ {_text(w)}" for w in warnings])
+    header = "\n".join([f"🧪 QA vacancies · {day_text} · {total}"] + [f"⚠️ {_text(w, MAX_WARNING)}" for w in warnings])
 
     stack = _newest_first([c for c in cards if c.item.stack_match])
     manual = _newest_first([c for c in cards if not c.item.stack_match and c.item.role == Role.MANUAL])
     other = _newest_first([c for c in cards if not c.item.stack_match and c.item.role != Role.MANUAL])
 
-    blocks = [header]
+    blocks = [("", header)]
     number = 0
     for title, section, formatter in (
         ("<b>Your stack</b>", stack, None),
@@ -124,6 +129,10 @@ def render(cards: list[Card], counts: dict[str, int], warnings: list[str], day: 
                 text = _full_card(number, card)
             else:
                 text = formatter(card)
-            blocks.append(f"{title}\n{text}" if index == 0 else text)
-    blocks.append(_footer(counts))
+            if index == 0:
+                blocks.append(("\n\n", f"{title}\n{text}"))
+            else:
+                # other-stack lines are consecutive; full cards have a blank line between them
+                blocks.append(("\n\n" if formatter is None else "\n", text))
+    blocks.append(("\n\n", _footer(counts)))
     return _pack(blocks)
