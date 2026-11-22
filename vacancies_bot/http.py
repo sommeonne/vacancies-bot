@@ -1,3 +1,4 @@
+import http.client
 import time
 import urllib.error
 import urllib.request
@@ -36,4 +37,8 @@ def fetch(
                 error = FetchError("timeout")
             else:
                 error = FetchError("network error")
+        except UnicodeDecodeError as exc:
+            raise FetchError("bad encoding") from exc
+        except (OSError, http.client.HTTPException):
+            error = FetchError("network error")
     raise error

@@ -1,3 +1,4 @@
+import http.client
 import io
 import urllib.error
 import urllib.request
@@ -23,6 +24,12 @@ class FakeUrlopen:
     def raise_timeout(self):
         def action(req):
             raise TimeoutError("timed out")
+
+        self._action = action
+
+    def raise_exc(self, exc):
+        def action(req):
+            raise exc
 
         self._action = action
 
@@ -76,3 +83,32 @@ def test_fetch_timeout_raises_fetch_error(fake_urlopen):
     fake_urlopen.raise_timeout()
     with pytest.raises(FetchError, match="timeout"):
         fetch("https://x.test/feed", retries=0, sleep=lambda s: None)
+
+
+def test_fetch_urlerror_wrapping_timeout_raises_timeout(fake_urlopen):
+    fake_urlopen.raise_exc(urllib.error.URLError(TimeoutError()))
+    with pytest.raises(FetchError, match="timeout"):
+        fetch("https://x.test/feed", retries=0, sleep=lambda s: None)
+
+
+def test_fetch_urlerror_raises_network_error(fake_urlopen):
+    fake_urlopen.raise_exc(urllib.error.URLError("x"))
+    with pytest.raises(FetchError, match="network error"):
+        fetch("https://x.test/feed", retries=0, sleep=lambda s: None)
+
+
+@pytest.mark.parametrize(
+    "exc", [ConnectionResetError(), http.client.IncompleteRead(b"")]
+)
+def test_fetch_read_errors_retry_then_raise_network_error(fake_urlopen, exc):
+    fake_urlopen.raise_exc(exc)
+    with pytest.raises(FetchError, match="network error"):
+        fetch("https://x.test/feed", retries=2, sleep=lambda s: None)
+    assert len(fake_urlopen.requests) == 3
+
+
+def test_fetch_bad_encoding_raises_without_retry(fake_urlopen):
+    fake_urlopen.respond(200, b"\xff\xfe")
+    with pytest.raises(FetchError, match="encoding"):
+        fetch("https://x.test/feed", sleep=lambda s: None)
+    assert len(fake_urlopen.requests) == 1
