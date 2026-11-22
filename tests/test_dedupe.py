@@ -1,3 +1,4 @@
+import pytest
 from conftest import make_classified
 
 from vacancies_bot.dedupe import build_cards, card_key, norm_company, norm_title
@@ -50,3 +51,57 @@ def test_make_classified_ids_are_unique_and_coerced():
     a, b = make_classified(), make_classified(role="sdet", level="junior", reject="trainee")
     assert a.vacancy.id != b.vacancy.id
     assert b.role is Role.SDET and b.level is Level.JUNIOR and b.reject is Reject.TRAINEE
+
+
+def test_empty_normalized_title_has_no_key_and_is_never_merged():
+    a = make_classified(source="dou", title="Senior/Middle", company="Foo")
+    b = make_classified(source="djinni", title="Middle", company="Foo")
+    assert card_key(a) is None
+    assert len(build_cards([a, b], {"foo|": "2026-11-10"})[0]) == 2
+
+
+def test_dissimilar_titles_at_one_company_stay_separate():
+    a = make_classified(source="dou", title="QA Engineer", company="Foo")
+    b = make_classified(source="djinni", title="Automation QA Lead Engineer for Payments", company="Foo")
+    assert len(build_cards([a, b], {})[0]) == 2
+
+
+def test_near_titles_merge_across_sites():
+    a = make_classified(source="dou", title="QA Engineer", company="Foo")
+    b = make_classified(source="djinni", title="QA Engineers", company="Foo")
+    cards, duplicates, _ = build_cards([a, b], {})
+    assert len(cards) == 1 and duplicates == 1
+
+
+def test_same_site_items_do_not_merge():
+    a = make_classified(source="djinni", title="QA Engineer", company="Foo")
+    b = make_classified(source="djinni", title="QA Engineer", company="Foo")
+    cards, duplicates, reposts = build_cards([a, b], {})
+    assert (len(cards), duplicates, reposts) == (2, 0, 0)
+
+
+def test_second_item_from_same_site_does_not_join_a_merged_group():
+    dou = make_classified(source="dou", title="QA Engineer", company="Foo")
+    dj1 = make_classified(source="djinni", title="QA Engineer", company="Foo")
+    dj2 = make_classified(source="djinni", title="QA Engineer", company="Foo")
+    cards, duplicates, _ = build_cards([dou, dj1, dj2], {})
+    assert len(cards) == 2 and duplicates == 1
+    assert [label for label, _ in cards[0].links] == ["DOU", "Djinni"]
+    assert [label for label, _ in cards[1].links] == ["Djinni"]
+
+
+def test_same_site_repost_is_still_counted():
+    a = make_classified(source="djinni", title="QA Engineer", company="Foo")
+    assert build_cards([a], {"foo|qa engineer": "2026-11-10"})[2] == 1
+
+
+def test_plus_and_hash_are_kept_in_titles():
+    assert norm_title("C# QA") == "c# qa"
+    a = make_classified(source="dou", title="C# QA", company="Foo")
+    b = make_classified(source="djinni", title="C++ QA", company="Foo")
+    assert len(build_cards([a, b], {})[0]) == 2
+
+
+def test_make_classified_rejects_unknown_keyword():
+    with pytest.raises(TypeError):
+        make_classified(stak=["Python"])

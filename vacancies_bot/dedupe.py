@@ -10,7 +10,7 @@ SITE_LABELS = {"dou": "DOU", "djinni": "Djinni"}
 SITE_ORDER = {"dou": 0, "djinni": 1}
 
 _LEGAL_FORMS = {"inc", "llc", "ltd", "gmbh", "corp", "co", "тов", "фоп", "пп", "ат"}
-_NON_WORD = re.compile(r"[^\w]+")
+_NON_WORD = re.compile(r"[^\w+#]+")
 
 
 @dataclass
@@ -33,9 +33,10 @@ def norm_title(title: str) -> str:
 
 def card_key(c: Classified) -> str | None:
     company = norm_company(c.vacancy.company) if c.vacancy.company else ""
-    if not company:
+    title = norm_title(c.vacancy.title)
+    if not company or not title:
         return None
-    return f"{company}|{norm_title(c.vacancy.title)}"
+    return f"{company}|{title}"
 
 
 def _filled(c: Classified) -> int:
@@ -63,8 +64,10 @@ def build_cards(
             continue
         company, title = key.split("|", 1)
         for g_company, titles, members in groups:
-            if g_company == company and any(
-                SequenceMatcher(None, title, t).ratio() >= SIMILARITY for t in titles
+            if (
+                g_company == company
+                and all(m.vacancy.source != item.vacancy.source for m in members)
+                and any(SequenceMatcher(None, title, t).ratio() >= SIMILARITY for t in titles)
             ):
                 titles.append(title)
                 members.append(item)

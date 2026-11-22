@@ -34,6 +34,9 @@ _counters: dict[str, itertools.count] = {}
 
 def make_classified(**overrides) -> Classified:
     vacancy_fields = {f.name for f in fields(Vacancy)}
+    unknown = set(overrides) - vacancy_fields - {"role", "level", "stack", "stack_match", "reject"}
+    if unknown:
+        raise TypeError(f"unknown make_classified arguments: {sorted(unknown)}")
     vacancy_args = {k: v for k, v in overrides.items() if k in vacancy_fields}
     if "id" not in vacancy_args:
         source = vacancy_args.get("source", "dou")
