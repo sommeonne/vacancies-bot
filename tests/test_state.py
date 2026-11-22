@@ -10,7 +10,8 @@ from vacancies_bot.state import State, StateError, load, prune, save
 def test_round_trip(tmp_path):
     c = make_classified(title="QA", company="Foo", years=(5, math.inf), stack=["pytest"], stack_match=True)
     s = State(seen={"dou:1": "2026-11-22"}, pending=[c], counts={"senior_lead": 3},
-              warnings=["DOU: x"], shown_keys={"foo|qa": "2026-11-21"}, last_brief_date="2026-11-21")
+              warnings=["DOU: x"], shown_keys={"foo|qa": "2026-11-21"}, last_brief_date="2026-11-21",
+              last_new={"dou": "2026-11-20", "djinni": "2026-11-22"})
     save(s, tmp_path / "state" / "state.json")
     assert load(tmp_path / "state" / "state.json") == s
 
@@ -93,3 +94,14 @@ def test_prune_boundaries():
     s = State(seen={"keep": "2026-09-23", "drop": "2026-09-22"}, shown_keys={"keep": "2026-10-23", "drop": "2026-10-22"})
     prune(s, date(2026, 11, 22))
     assert (list(s.seen), list(s.shown_keys)) == (["keep"], ["keep"])
+
+
+def test_load_file_without_last_new(tmp_path):
+    import json
+
+    path = tmp_path / "s.json"
+    save(State(), path)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    del data["last_new"]
+    path.write_text(json.dumps(data), encoding="utf-8")
+    assert load(path).last_new == {}

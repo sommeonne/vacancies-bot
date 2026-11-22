@@ -24,6 +24,7 @@ class State:
     warnings: list[str] = field(default_factory=list)  # unique, in arrival order
     shown_keys: dict[str, str] = field(default_factory=dict)  # card key -> ISO date shown
     last_brief_date: str | None = None  # Kyiv ISO date
+    last_new: dict[str, str] = field(default_factory=dict)  # source -> Kyiv ISO date of last run with a new ID
 
 
 def _years_to_json(years: tuple[float, float] | None) -> list | None:
@@ -91,6 +92,7 @@ def load(path: Path) -> State:
             warnings=list(raw["warnings"]),
             shown_keys=dict(raw["shown_keys"]),
             last_brief_date=raw["last_brief_date"],
+            last_new=dict(raw.get("last_new", {})),
         )
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise StateError(f"cannot read state file {path}: {type(exc).__name__}: {exc}") from exc
@@ -104,6 +106,7 @@ def save(state: State, path: Path) -> None:
         "warnings": state.warnings,
         "shown_keys": state.shown_keys,
         "last_brief_date": state.last_brief_date,
+        "last_new": state.last_new,
     }
     text = json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
     path.parent.mkdir(parents=True, exist_ok=True)

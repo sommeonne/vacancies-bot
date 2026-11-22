@@ -2,7 +2,7 @@ import os
 import sys
 import time
 from collections.abc import Callable
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -17,6 +17,7 @@ from vacancies_bot.state import State, load, prune, save
 KYIV = ZoneInfo("Europe/Kyiv")
 BRIEF_HOUR = 9
 MAX_AGE_DAYS = 3
+FROZEN_DAYS = 3
 DETAIL_DELAY_S = 1.0
 STATE_PATH = Path("state/state.json")
 
@@ -38,10 +39,12 @@ def collect(
     warnings = dou_warnings + djinni_warnings
     pages_read = 0
     unreadable = 0
+    new_sources: set[str] = set()
     for vacancy in dou_items + djinni_items:
         if vacancy.id in state.seen:
             continue
         state.seen[vacancy.id] = today.isoformat()
+        new_sources.add(vacancy.source)
         if now - vacancy.published > timedelta(days=MAX_AGE_DAYS):
             continue
         item = classify(vacancy)
@@ -62,6 +65,16 @@ def collect(
             state.pending.append(item)
         else:
             state.counts[item.reject.value] = state.counts.get(item.reject.value, 0) + 1
+    for source, label, source_warnings in (
+        ("dou", "DOU", dou_warnings),
+        ("djinni", "Djinni", djinni_warnings),
+    ):
+        if source in new_sources or source not in state.last_new:
+            state.last_new[source] = today.isoformat()
+            continue
+        read_failed = any("could not read feed" in w or "not valid RSS" in w for w in source_warnings)
+        if not read_failed and (today - date.fromisoformat(state.last_new[source])).days >= FROZEN_DAYS:
+            warnings.append(f"{label}: no new vacancies for {FROZEN_DAYS} days — check the feed")
     if unreadable:
         warnings.append(f"Djinni: {unreadable} vacancy page(s) could not be read")
     for warning in warnings:

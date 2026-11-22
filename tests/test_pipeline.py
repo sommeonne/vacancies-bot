@@ -215,3 +215,35 @@ def test_collect_survives_unexpected_detail_exception(fake_fetch, monkeypatch):
     s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None)
     assert any(c.vacancy.id == "djinni:859264" for c in s.pending)
     assert "Djinni: 1 vacancy page(s) could not be read" in s.warnings
+
+
+def _days_later(n):
+    from datetime import timedelta
+    return NOW + timedelta(days=n)
+
+
+def test_collect_warns_when_a_source_is_frozen_for_three_days(fake_fetch):
+    s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None)
+    assert s.last_new == {"dou": "2026-11-22", "djinni": "2026-11-22"}
+    collect(s, fake_fetch, _days_later(2), sleep=lambda x: None)
+    assert not any("no new vacancies" in w for w in s.warnings)
+    collect(s, fake_fetch, _days_later(3), sleep=lambda x: None)
+    assert "DOU: no new vacancies for 3 days — check the feed" in s.warnings
+    assert "Djinni: no new vacancies for 3 days — check the feed" in s.warnings
+
+
+def test_collect_frozen_warning_skipped_when_feed_read_failed(fake_fetch):
+    s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None)
+    fake_fetch.fail_prefix("https://jobs.dou.ua/", FetchError("HTTP 500"))
+    collect(s, fake_fetch, _days_later(3), sleep=lambda x: None)
+    assert "Djinni: no new vacancies for 3 days — check the feed" in s.warnings
+    assert "DOU: no new vacancies for 3 days — check the feed" not in s.warnings
+    assert "DOU: could not read feed all (HTTP 500)" in s.warnings
+
+
+def test_collect_new_id_resets_frozen_clock(fake_fetch):
+    s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None)
+    s.seen.pop("dou:376288")
+    collect(s, fake_fetch, _days_later(3), sleep=lambda x: None)
+    assert s.last_new["dou"] == "2026-11-25"
+    assert "DOU: no new vacancies for 3 days — check the feed" not in s.warnings
