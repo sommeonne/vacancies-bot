@@ -3,12 +3,10 @@ import math
 import re
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
-from datetime import timezone
-from email.utils import parsedate_to_datetime
 
 from vacancies_bot.http import FetchError
 from vacancies_bot.models import Vacancy
-from vacancies_bot.sources import ParseError
+from vacancies_bot.sources import ParseError, parse_pub_date
 from vacancies_bot.text import html_to_text
 
 _BASE = "https://jobs.dou.ua/vacancies/feeds/?category=QA"
@@ -65,12 +63,7 @@ def _parse_item(item: ET.Element) -> Vacancy:
     match = re.search(r"/vacancies/(\d+)/", url)
     if not match:
         raise ValueError(f"no vacancy id in link {link!r}")
-    try:
-        published = parsedate_to_datetime((item.findtext("pubDate") or "").strip())
-    except (ValueError, TypeError) as e:
-        raise ValueError(f"bad pubDate for {url}: {e}") from e
-    if published.tzinfo is None:  # "-0000" dates come back naive
-        published = published.replace(tzinfo=timezone.utc)
+    published = parse_pub_date(item.findtext("pubDate"), url)
     title, company, salary, location = parse_title(item.findtext("title") or "")
     return Vacancy(
         source="dou",
