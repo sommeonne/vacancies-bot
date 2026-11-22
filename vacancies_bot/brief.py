@@ -1,6 +1,7 @@
 import math
+import re
 from datetime import date
-from html import escape
+from html import escape, unescape
 
 from vacancies_bot.dedupe import Card
 from vacancies_bot.models import Level, Role
@@ -25,6 +26,15 @@ _FOOTER_LABELS = (
     ("duplicates", "duplicates"),
     ("reposts", "reposts"),
 )
+
+
+_TAG = re.compile(r"<[^>]*>")
+
+
+def telegram_len(html_text: str) -> int:
+    """Length Telegram counts for a message: tags removed, entities decoded, UTF-16 code units."""
+    plain = unescape(_TAG.sub("", html_text))
+    return len(plain.encode("utf-16-le")) // 2
 
 
 def _text(value: str, limit: int = MAX_FIELD) -> str:
@@ -135,4 +145,7 @@ def render(cards: list[Card], counts: dict[str, int], warnings: list[str], day: 
                 # other-stack lines are consecutive; full cards have a blank line between them
                 blocks.append(("\n\n" if formatter is None else "\n", text))
     blocks.append(("\n\n", _footer(counts)))
-    return _pack(blocks)
+    messages = _pack(blocks)
+    if any(telegram_len(m) > MAX_LEN for m in messages):
+        raise ValueError(f"brief part is longer than {MAX_LEN} characters")
+    return messages

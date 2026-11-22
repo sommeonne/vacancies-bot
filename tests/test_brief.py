@@ -1,7 +1,7 @@
 from datetime import date, datetime, timedelta, timezone
 
 from conftest import card
-from vacancies_bot.brief import MAX_LEN, render
+from vacancies_bot.brief import MAX_LEN, render, telegram_len
 
 
 def test_render_full_brief():
@@ -128,3 +128,18 @@ def test_render_truncates_huge_fields():
 def test_render_truncates_before_escaping():
     (msg,) = render([card(title="&" * 300, role="manual")], {}, [], date(2026, 11, 23))
     assert "&amp;" * 199 + "…</b>" in msg
+
+
+def test_telegram_len_counts_parsed_text_in_utf16():
+    assert telegram_len("<b>a&amp;b</b>") == 3
+    assert telegram_len('<a href="https://x.ua/?a=1&amp;b=2">DOU</a>') == 3
+    assert telegram_len("🧪") == 2
+
+
+def test_render_escape_heavy_card_stays_within_limit():
+    amp = "&" * 200
+    heavy = card(title=amp, company=amp, location=amp, salary=amp, stack=[amp], role="manual",
+                 links=[("DOU", "https://x.ua/?q=" + "&" * 3000)])
+    other = card(title="<" * 300, company="<" * 300, role="sdet", stack=["<" * 300])
+    parts = render([heavy, other], {}, ["&" * 400], date(2026, 11, 23))
+    assert all(telegram_len(p) <= MAX_LEN for p in parts)
