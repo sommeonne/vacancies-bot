@@ -143,3 +143,13 @@ def test_render_escape_heavy_card_stays_within_limit():
     other = card(title="<" * 300, company="<" * 300, role="sdet", stack=["<" * 300])
     parts = render([heavy, other], {}, ["&" * 400], date(2026, 11, 23))
     assert all(telegram_len(p) <= MAX_LEN for p in parts)
+
+
+def test_render_caps_warnings_at_eight():
+    warnings = [f"{i:02d} " + "w" * 297 for i in range(20)]
+    (msg,) = render([], {}, warnings, date(2026, 11, 23))
+    lines = msg.split("\n")
+    assert sum(line.startswith("⚠️ ") for line in lines) == 9
+    assert "⚠️ and 12 more warning(s)" in lines
+    assert lines.index("⚠️ and 12 more warning(s)") == 9
+    assert "⚠️ 07 " in msg and "⚠️ 08 " not in msg

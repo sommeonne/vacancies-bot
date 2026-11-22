@@ -9,6 +9,7 @@ from vacancies_bot.models import Level, Role
 MAX_LEN = 4096
 MAX_FIELD = 200  # longest title, company, location, salary or stack text
 MAX_WARNING = 300
+MAX_WARNINGS = 8
 
 _WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 _MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
@@ -120,7 +121,10 @@ def _pack(blocks: list[tuple[str, str]]) -> list[str]:
 def render(cards: list[Card], counts: dict[str, int], warnings: list[str], day: date) -> list[str]:
     day_text = f"{_WEEKDAYS[day.weekday()]} {day.day} {_MONTHS[day.month - 1]}"
     total = f"{len(cards)} new" if cards else "no new vacancies"
-    header = "\n".join([f"🧪 QA vacancies · {day_text} · {total}"] + [f"⚠️ {_text(w, MAX_WARNING)}" for w in warnings])
+    warning_lines = [f"⚠️ {_text(w, MAX_WARNING)}" for w in warnings[:MAX_WARNINGS]]
+    if len(warnings) > MAX_WARNINGS:
+        warning_lines.append(f"⚠️ and {len(warnings) - MAX_WARNINGS} more warning(s)")
+    header = "\n".join([f"🧪 QA vacancies · {day_text} · {total}"] + warning_lines)
 
     stack = _newest_first([c for c in cards if c.item.stack_match])
     manual = _newest_first([c for c in cards if not c.item.stack_match and c.item.role == Role.MANUAL])

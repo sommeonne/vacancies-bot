@@ -1,0 +1,145 @@
+import copy
+from datetime import UTC, datetime
+
+import pytest
+
+from conftest import read_fixture
+from vacancies_bot.http import FetchError
+from vacancies_bot.pipeline import collect, run, send_brief, should_send_brief
+from vacancies_bot.sources.dou import DOU_FEEDS
+from vacancies_bot.sources.djinni import DJINNI_FEEDS
+from vacancies_bot.state import State, load
+from vacancies_bot.telegram import TelegramError
+
+EMPTY_RSS = '<?xml version="1.0"?><rss version="2.0"><channel><title>x</title></channel></rss>'
+
+
+class FakeFetch:
+    def __init__(self):
+        self.urls: list[str] = []
+        self.overrides: dict[str, str] = {}
+        self.failures: list[tuple[str, Exception]] = []
+        self.mapping = {
+            DOU_FEEDS["all"]: read_fixture("dou_small.xml"),
+            DOU_FEEDS["1-3"]: read_fixture("dou_small.xml"),
+            DOU_FEEDS["0-1"]: EMPTY_RSS,
+            DOU_FEEDS["3-5"]: EMPTY_RSS,
+            DOU_FEEDS["5plus"]: EMPTY_RSS,
+            DJINNI_FEEDS["QA"]: read_fixture("djinni_small.xml"),
+            DJINNI_FEEDS["QA Automation"]: read_fixture("djinni_small.xml"),
+        }
+
+    def requested(self, url: str) -> bool:
+        return url in self.urls
+
+    def override(self, url: str, text: str) -> None:
+        self.overrides[url] = text
+
+    def fail_prefix(self, prefix: str, exc: Exception) -> None:
+        self.failures.append((prefix, exc))
+
+    def __call__(self, url: str) -> str:
+        self.urls.append(url)
+        for prefix, exc in self.failures:
+            if url.startswith(prefix):
+                raise exc
+        if url in self.overrides:
+            return self.overrides[url]
+        if url in self.mapping:
+            return self.mapping[url]
+        if url.startswith("https://djinni.co/jobs/"):
+            return read_fixture("djinni_detail.html")
+        raise AssertionError(f"unexpected URL {url}")
+
+
+@pytest.fixture
+def fake_fetch():
+    return FakeFetch()
+
+
+@pytest.mark.parametrize("now_utc, last, expected", [
+    (datetime(2026, 1, 15, 6, 30, tzinfo=UTC), None, False),          # 08:30 Kyiv (winter, UTC+2)
+    (datetime(2026, 1, 15, 7, 5, tzinfo=UTC), None, True),            # 09:05 Kyiv
+    (datetime(2026, 7, 15, 6, 5, tzinfo=UTC), None, True),            # 09:05 Kyiv (summer, UTC+3)
+    (datetime(2026, 1, 15, 7, 5, tzinfo=UTC), "2026-01-15", False),   # already sent today
+    (datetime(2026, 1, 15, 22, 30, tzinfo=UTC), "2026-01-15", False), # 00:30 Kyiv Jan 16, before 09:00
+    (datetime(2026, 1, 16, 12, 0, tzinfo=UTC), "2026-01-15", True),   # late run next day
+])
+def test_should_send_brief(now_utc, last, expected):
+    assert should_send_brief(now_utc, last) is expected
+
+
+NOW = datetime(2026, 11, 22, 10, 0, tzinfo=UTC)
+
+
+def test_collect_adds_new_items_once(fake_fetch):
+    s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None)
+    first = [c.vacancy.id for c in s.pending]
+    assert "djinni:859264" in first and "dou:376288" in first
+    assert s.counts == {"senior_lead": 1}                   # the Codeminders lead
+    collect(s, fake_fetch, NOW, sleep=lambda x: None)
+    assert [c.vacancy.id for c in s.pending] == first
+
+
+def test_collect_fetches_detail_only_for_accepted_djinni_items(fake_fetch):
+    collect(State(), fake_fetch, NOW, sleep=lambda x: None)
+    assert fake_fetch.requested("https://djinni.co/jobs/859264-qa-automation-engineer-middle/")
+
+
+def test_collect_skips_old_items(fake_fetch):
+    s = State(); collect(s, fake_fetch, datetime(2026, 11, 30, tzinfo=UTC), sleep=lambda x: None)
+    assert s.pending == [] and "dou:376288" in s.seen
+
+
+def test_collect_continues_when_djinni_is_down(fake_fetch):
+    fake_fetch.fail_prefix("https://djinni.co/", FetchError("HTTP 403"))
+    s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None)
+    assert any(c.vacancy.source == "dou" for c in s.pending)
+    assert "Djinni: could not read feed QA (HTTP 403)" in s.warnings
+
+
+def test_collect_keeps_vacancy_when_detail_has_no_jsonld(fake_fetch):
+    fake_fetch.override("https://djinni.co/jobs/859264-qa-automation-engineer-middle/", "<html></html>")
+    s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None)
+    assert any(c.vacancy.id == "djinni:859264" and c.vacancy.company is None for c in s.pending)
+    assert "Djinni: 1 vacancy page(s) could not be read" in s.warnings
+
+
+def test_collect_waits_between_detail_pages(fake_fetch):
+    pauses = []
+    collect(State(), fake_fetch, NOW, sleep=pauses.append)
+    pages = [u for u in fake_fetch.urls if u not in fake_fetch.mapping]
+    assert len(pauses) == max(len(pages) - 1, 0) and set(pauses) <= {1.0}
+
+
+def test_send_brief_failure_keeps_pending(fake_fetch):
+    s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None)
+    before = copy.deepcopy(s)
+    def boom(text): raise TelegramError("429 Too Many Requests")
+    with pytest.raises(TelegramError):
+        send_brief(s, boom, NOW)
+    assert s == before
+
+
+def test_send_brief_success_clears_and_remembers(fake_fetch):
+    s = State(); collect(s, fake_fetch, NOW, sleep=lambda x: None)
+    sent = []; send_brief(s, sent.append, NOW)
+    assert sent and sent[0].startswith("🧪 QA vacancies · Sun 22 Nov")
+    assert (s.pending, s.counts, s.warnings, s.last_brief_date) == ([], {}, [], "2026-11-22")
+    assert "upwind|qa automation engineer" in s.shown_keys
+
+
+def test_run_end_to_end(tmp_path, fake_fetch):
+    sent = []
+    run(tmp_path / "state.json", fake_fetch, sent.append, NOW)            # 12:00 Kyiv → brief
+    run(tmp_path / "state.json", fake_fetch, sent.append, NOW)            # same day → no second brief
+    assert len(sent) == 1 and load(tmp_path / "state.json").last_brief_date == "2026-11-22"
+
+
+def test_main_missing_secret_returns_2(monkeypatch, capsys):
+    from vacancies_bot.pipeline import main
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "secret-chat")
+    assert main() == 2
+    err = capsys.readouterr().err
+    assert "TELEGRAM_BOT_TOKEN" in err and "secret-chat" not in err
