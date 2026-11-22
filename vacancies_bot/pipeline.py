@@ -6,11 +6,11 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from vacancies_bot import telegram
+from vacancies_bot import http, telegram
 from vacancies_bot.brief import render
 from vacancies_bot.classify import classify
 from vacancies_bot.dedupe import build_cards, card_key
-from vacancies_bot.http import FetchError, fetch
+from vacancies_bot.http import FetchError
 from vacancies_bot.sources import dou, djinni
 from vacancies_bot.state import State, load, prune, save
 
@@ -112,7 +112,7 @@ def main() -> int:
         return 2
     run(
         STATE_PATH,
-        fetch,
+        http.fetch,
         lambda text: telegram.send(token, chat_id, text),
         datetime.now(KYIV),
         force_brief=os.environ.get("FORCE_BRIEF") == "1",

@@ -3,7 +3,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from conftest import read_fixture
+from conftest import make_classified, read_fixture
 from vacancies_bot.http import FetchError
 from vacancies_bot.pipeline import collect, run, send_brief, should_send_brief
 from vacancies_bot.sources.dou import DOU_FEEDS
@@ -106,10 +106,34 @@ def test_collect_keeps_vacancy_when_detail_has_no_jsonld(fake_fetch):
 
 
 def test_collect_waits_between_detail_pages(fake_fetch):
+    item = ("<item><title>QA Automation Engineer (Middle)</title><link>https://djinni.co/jobs/{n}-qa/</link>"
+            "<description>&lt;p&gt;Playwright&lt;/p&gt;</description><pubDate>Sun, 22 Nov 2026 12:00:45 +0200</pubDate>"
+            "<guid>https://djinni.co/jobs/{n}-qa/</guid><category>QA Automation</category></item>")
+    feed = ('<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>'
+            + item.format(n=1) + item.format(n=2) + "</channel></rss>")
+    fake_fetch.mapping[DJINNI_FEEDS["QA"]] = feed
+    fake_fetch.mapping[DJINNI_FEEDS["QA Automation"]] = feed
     pauses = []
     collect(State(), fake_fetch, NOW, sleep=pauses.append)
-    pages = [u for u in fake_fetch.urls if u not in fake_fetch.mapping]
-    assert len(pauses) == max(len(pages) - 1, 0) and set(pauses) <= {1.0}
+    assert fake_fetch.requested("https://djinni.co/jobs/1-qa/") and fake_fetch.requested("https://djinni.co/jobs/2-qa/")
+    assert pauses == [1.0]
+
+
+def test_send_brief_failure_on_second_part_keeps_state():
+    s = State()
+    s.pending = [make_classified(title=f"QA Engineer {i} " + "x" * 120, company=f"Company {i}", role="manual",
+                                 level="middle", location="Remote") for i in range(60)]
+    before = copy.deepcopy(s)
+    sent = []
+
+    def flaky(text):
+        if sent:
+            raise TelegramError("429 Too Many Requests")
+        sent.append(text)
+
+    with pytest.raises(TelegramError):
+        send_brief(s, flaky, NOW)
+    assert len(sent) == 1 and s == before and s.last_brief_date is None
 
 
 def test_send_brief_failure_keeps_pending(fake_fetch):
@@ -143,3 +167,39 @@ def test_main_missing_secret_returns_2(monkeypatch, capsys):
     assert main() == 2
     err = capsys.readouterr().err
     assert "TELEGRAM_BOT_TOKEN" in err and "secret-chat" not in err
+
+
+class _FixedNow(datetime):
+    fixed = NOW
+
+    @classmethod
+    def now(cls, tz=None):
+        return cls.fixed.astimezone(tz) if tz else cls.fixed
+
+
+def _setup_main(monkeypatch, tmp_path, fake_fetch, now_utc, force):
+    import vacancies_bot.http
+    import vacancies_bot.pipeline as pipeline
+    sent = []
+    _FixedNow.fixed = now_utc
+    monkeypatch.setattr(pipeline, "datetime", _FixedNow)
+    monkeypatch.setattr(pipeline, "STATE_PATH", tmp_path / "state.json")
+    monkeypatch.setattr(vacancies_bot.http, "fetch", fake_fetch)
+    monkeypatch.setattr(pipeline.telegram, "send", lambda token, chat, text: sent.append(text))
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "c")
+    if force:
+        monkeypatch.setenv("FORCE_BRIEF", "1")
+    else:
+        monkeypatch.delenv("FORCE_BRIEF", raising=False)
+    return pipeline.main, sent
+
+
+def test_main_force_brief_sends_before_nine(monkeypatch, tmp_path, fake_fetch):
+    main, sent = _setup_main(monkeypatch, tmp_path, fake_fetch, datetime(2026, 1, 15, 6, 30, tzinfo=UTC), True)
+    assert main() == 0 and len(sent) >= 1
+
+
+def test_main_without_force_brief_waits_for_nine(monkeypatch, tmp_path, fake_fetch):
+    main, sent = _setup_main(monkeypatch, tmp_path, fake_fetch, datetime(2026, 1, 15, 6, 30, tzinfo=UTC), False)
+    assert main() == 0 and sent == []
