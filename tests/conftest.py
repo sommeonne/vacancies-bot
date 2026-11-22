@@ -1,7 +1,10 @@
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from vacancies_bot.models import Vacancy
+import itertools
+from dataclasses import fields
+
+from vacancies_bot.models import Classified, Level, Reject, Role, Vacancy
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -24,3 +27,25 @@ def make_vacancy(**overrides) -> Vacancy:
     )
     fields.update(overrides)
     return Vacancy(**fields)
+
+
+_counters: dict[str, itertools.count] = {}
+
+
+def make_classified(**overrides) -> Classified:
+    vacancy_fields = {f.name for f in fields(Vacancy)}
+    vacancy_args = {k: v for k, v in overrides.items() if k in vacancy_fields}
+    if "id" not in vacancy_args:
+        source = vacancy_args.get("source", "dou")
+        n = next(_counters.setdefault(source, itertools.count(1)))
+        vacancy_args["id"] = f"{source}:{n}"
+        vacancy_args.setdefault("url", f"https://example.com/{source}/{n}/")
+    reject = overrides.get("reject")
+    return Classified(
+        vacancy=make_vacancy(**vacancy_args),
+        role=Role(overrides.get("role", Role.MANUAL)),
+        level=Level(overrides.get("level", Level.MIDDLE)),
+        stack=overrides.get("stack", []),
+        stack_match=overrides.get("stack_match", False),
+        reject=None if reject is None else Reject(reject),
+    )
