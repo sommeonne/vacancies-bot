@@ -1,6 +1,6 @@
 # vacancies-bot
 
-A bot that runs in GitHub Actions every 3 hours. It collects new QA vacancies from DOU and Djinni and stores them in `state/state.json`. It sends one Telegram brief per day.
+A bot that runs in GitHub Actions every 3 hours (plus one extra run at 07:00 UTC). It collects new QA vacancies from DOU and Djinni and stores them in `state/state.json`. It sends one Telegram brief per day.
 
 ## Filter rules
 
@@ -15,7 +15,7 @@ A bot that runs in GitHub Actions every 3 hours. It collects new QA vacancies fr
 
 ## Schedule and state
 
-- The workflow `bot.yml` runs every 3 hours.
+- The workflow `bot.yml` runs every 3 hours, plus one extra run at 07:00 UTC. The extra run puts the brief at 09:00 Kyiv time in both winter and summer time.
 - The brief goes out on the first run at or after 09:00 Kyiv time.
 - State lives in `state/state.json` on the `main` branch. The workflow commits it after each run.
 
