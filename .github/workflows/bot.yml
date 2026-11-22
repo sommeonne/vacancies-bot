@@ -1,0 +1,49 @@
+name: bot
+on:
+  schedule:
+    - cron: "0 0,3,6,7,9,12,15,18,21 * * *"   # every 3 h + 07:00 UTC so 09:00 Kyiv is covered in winter (UTC+2) and summer (UTC+3)
+  workflow_dispatch:
+    inputs:
+      force_brief:
+        description: "Send the brief now"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: bot
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - name: Run bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE_BRIEF: ${{ inputs.force_brief && '1' || '0' }}
+        run: python -m vacancies_bot
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "vacancies-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/state.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: update state [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Alert on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -sS -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ vacancies bot: run failed ${RUN_URL}"
