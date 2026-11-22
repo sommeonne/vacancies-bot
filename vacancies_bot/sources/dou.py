@@ -3,6 +3,7 @@ import math
 import re
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
+from datetime import timezone
 from email.utils import parsedate_to_datetime
 
 from vacancies_bot.http import FetchError
@@ -42,7 +43,8 @@ def parse_title(raw: str) -> tuple[str, str | None, str | None, str | None]:
     return title.strip(), company, salary, ", ".join(locations) or None
 
 
-def parse_feed(xml_text: str) -> list[Vacancy]:
+def parse_feed(xml_text: str, skipped: list[str] | None = None) -> list[Vacancy]:
+    """Parse a feed. Malformed items are skipped; one reason per item goes to `skipped`."""
     try:
         root = ET.fromstring(xml_text)
     except ET.ParseError as e:
@@ -50,27 +52,37 @@ def parse_feed(xml_text: str) -> list[Vacancy]:
     vacancies = []
     for item in root.iter("item"):
         try:
-            link = (item.findtext("link") or "").strip()
-            url = link.split("?", 1)[0]
-            match = re.search(r"/vacancies/(\d+)/", url)
-            if not match:
-                raise ParseError(f"no vacancy id in link {link!r}")
-            title, company, salary, location = parse_title(item.findtext("title") or "")
-            published = parsedate_to_datetime((item.findtext("pubDate") or "").strip())
-        except (ValueError, TypeError) as e:
-            raise ParseError(f"bad item: {e}") from e
-        vacancies.append(Vacancy(
-            source="dou",
-            id=f"dou:{match.group(1)}",
-            url=url,
-            title=title,
-            company=company,
-            salary=salary,
-            location=location,
-            published=published,
-            description=html_to_text(item.findtext("description") or ""),
-        ))
+            vacancies.append(_parse_item(item))
+        except ValueError as e:
+            if skipped is not None:
+                skipped.append(str(e))
     return vacancies
+
+
+def _parse_item(item: ET.Element) -> Vacancy:
+    link = (item.findtext("link") or "").strip()
+    url = link.split("?", 1)[0]
+    match = re.search(r"/vacancies/(\d+)/", url)
+    if not match:
+        raise ValueError(f"no vacancy id in link {link!r}")
+    try:
+        published = parsedate_to_datetime((item.findtext("pubDate") or "").strip())
+    except (ValueError, TypeError) as e:
+        raise ValueError(f"bad pubDate for {url}: {e}") from e
+    if published.tzinfo is None:  # "-0000" dates come back naive
+        published = published.replace(tzinfo=timezone.utc)
+    title, company, salary, location = parse_title(item.findtext("title") or "")
+    return Vacancy(
+        source="dou",
+        id=f"dou:{match.group(1)}",
+        url=url,
+        title=title,
+        company=company,
+        salary=salary,
+        location=location,
+        published=published,
+        description=html_to_text(item.findtext("description") or ""),
+    )
 
 
 def merge_buckets(feeds: dict[str, list[Vacancy]]) -> list[Vacancy]:
@@ -91,15 +103,18 @@ def collect(fetch: Callable[[str], str]) -> tuple[list[Vacancy], list[str]]:
     warnings: list[str] = []
     for name, url in DOU_FEEDS.items():
         label = "all" if name == "all" else f"exp={name}"
+        skipped: list[str] = []
         try:
-            items = parse_feed(fetch(url))
+            items = parse_feed(fetch(url), skipped)
         except FetchError as e:
             warnings.append(f"DOU: could not read feed {label} ({e})")
             continue
         except ParseError:
             warnings.append(f"DOU: feed {label} is not valid RSS")
             continue
-        if not items:
+        if skipped:
+            warnings.append(f"DOU: feed {label} skipped {len(skipped)} malformed item(s)")
+        elif not items:
             warnings.append(f"DOU: feed {label} returned no items")
         feeds[name] = items
     return merge_buckets(feeds), warnings
