@@ -400,3 +400,16 @@ def test_main_fetches_detail_pages_without_retries(monkeypatch, tmp_path, fake_f
     main()
     page_calls = [kw for url, kw in zip(fake_fetch.urls, fake_fetch.kwargs) if "/jobs/859264" in url]
     assert page_calls and all(kw == {"retries": 0, "timeout": 15} for kw in page_calls)
+
+
+def test_main_preview_ignores_and_keeps_state(monkeypatch, tmp_path, fake_fetch, capsys):
+    main, sent = _setup_main(monkeypatch, tmp_path, fake_fetch, NOW, True)
+    assert main() == 0
+    before = (tmp_path / "state.json").read_bytes()
+    sent.clear()
+    monkeypatch.setenv("PREVIEW", "1")
+    assert main() == 0
+    assert sent[0].startswith("🧪 QA vacancies (preview)")
+    assert "1. <b>" in sent[0]                      # vacancies already shown appear again
+    assert (tmp_path / "state.json").read_bytes() == before
+    assert "state not changed" in capsys.readouterr().out

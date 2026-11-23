@@ -8,6 +8,10 @@ on:
         description: "Send the brief now"
         type: boolean
         default: false
+      preview:
+        description: "Send a preview with the vacancies of the last 3 days (state does not change)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -29,6 +33,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FORCE_BRIEF: ${{ inputs.force_brief && '1' || '0' }}
+          PREVIEW: ${{ inputs.preview && '1' || '0' }}
         run: python -m vacancies_bot
       - name: Save state
         if: always()

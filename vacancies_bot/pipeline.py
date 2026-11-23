@@ -8,7 +8,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from vacancies_bot import http, telegram
-from vacancies_bot.brief import render
+from vacancies_bot.brief import TITLE, render
 from vacancies_bot.classify import classify
 from vacancies_bot.dedupe import build_cards
 from vacancies_bot.http import FetchError
@@ -111,6 +111,7 @@ def send_brief(
     send: Callable[[str], None],
     now: datetime,
     sleep: Callable[[float], None] = time.sleep,
+    title: str = TITLE,
 ) -> int:
     """Send the brief and reset the state. Returns the number of parts sent."""
     today = now.astimezone(KYIV).date()
@@ -118,7 +119,7 @@ def send_brief(
     counts = dict(state.counts)
     counts["duplicates"] = duplicates
     counts["reposts"] = reposts
-    parts = render(cards, counts, state.warnings, today)
+    parts = render(cards, counts, state.warnings, today, title)
     for number, part in enumerate(parts):
         if number:
             sleep(PART_DELAY_S)
@@ -157,6 +158,19 @@ def run(
         print("Brief not due")
 
 
+def run_preview(
+    fetch: Callable[[str], str],
+    send: Callable[[str], None],
+    now: datetime,
+    fetch_page: Callable[[str], str] | None = None,
+) -> None:
+    """Send a brief built from an empty state: the vacancies of the last days. Nothing is saved."""
+    state = State()
+    new_count = collect(state, fetch, now, fetch_page=fetch_page)
+    parts = send_brief(state, send, now, title=f"{TITLE} (preview)")
+    print(f"Preview: {new_count} vacancies read, {parts} part(s) sent, state not changed")
+
+
 def main() -> int:
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     chat_id = os.environ.get("TELEGRAM_CHAT_ID")
@@ -164,12 +178,19 @@ def main() -> int:
     if missing:
         print(f"Missing environment variable(s): {', '.join(missing)}", file=sys.stderr)
         return 2
+    def send(text: str) -> None:
+        telegram.send(token, chat_id, text)
+
+    fetch_page = functools.partial(http.fetch, retries=0, timeout=15)
+    if os.environ.get("PREVIEW") == "1":
+        run_preview(http.fetch, send, datetime.now(KYIV), fetch_page=fetch_page)
+        return 0
     run(
         STATE_PATH,
         http.fetch,
-        lambda text: telegram.send(token, chat_id, text),
+        send,
         datetime.now(KYIV),
         force_brief=os.environ.get("FORCE_BRIEF") == "1",
-        fetch_page=functools.partial(http.fetch, retries=0, timeout=15),
+        fetch_page=fetch_page,
     )
     return 0

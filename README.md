@@ -42,6 +42,12 @@ Send the brief now:
 gh workflow run bot.yml -R serhiibrukaliuk/vacancies-bot -f force_brief=true
 ```
 
+Preview the brief with the vacancies of the last 3 days. The state does not change, and the daily brief still comes:
+
+```
+gh workflow run bot.yml -R serhiibrukaliuk/vacancies-bot -f preview=true
+```
+
 Diagnostics (checks that the sources respond):
 
 ```

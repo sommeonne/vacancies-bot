@@ -15,16 +15,21 @@ def test_render_full_brief():
     (msg,) = render([manual, other, stack], {"senior_lead": 2, "duplicates": 1}, [], date(2026, 11, 23))
     assert msg == (
         "🧪 QA vacancies · Mon 23 Nov · 3 new\n\n"
-        "<b>Your stack</b>\n"
-        "1. <b>QA Automation Engineer</b> — All Right · Middle\n"
-        "   Remote · 2 yrs · Playwright, TS · $2500–3200\n"
-        '   <a href="https://jobs.dou.ua/companies/all-right/vacancies/1/">DOU</a> · <a href="https://djinni.co/jobs/2-x/">Djinni</a>\n\n'
-        "<b>Manual QA</b>\n"
-        "2. <b>QA Engineer</b> — Foo Soft · level unclear\n"
-        "   Київ\n"
-        '   <a href="https://jobs.dou.ua/companies/foo/vacancies/3/">DOU</a>\n\n'
-        "<b>Other stacks (1)</b>\n"
-        '· SDET (Selenide, Java) — Upwind · <a href="https://djinni.co/jobs/4-sdet/">Djinni</a>\n\n'
+        "🎯 <b>Your stack (1)</b>\n\n"
+        "1. <b>QA Automation Engineer</b>\n"
+        "All Right · Middle · 2 yrs\n"
+        "📍 Remote\n"
+        "🛠 Playwright, TS\n"
+        "💰 $2500–3200\n"
+        '🔗 <a href="https://jobs.dou.ua/companies/all-right/vacancies/1/">DOU</a> · <a href="https://djinni.co/jobs/2-x/">Djinni</a>\n\n'
+        "📝 <b>Manual QA (1)</b>\n\n"
+        "2. <b>QA Engineer</b>\n"
+        "Foo Soft · level unclear\n"
+        "📍 Київ\n"
+        '🔗 <a href="https://jobs.dou.ua/companies/foo/vacancies/3/">DOU</a>\n\n'
+        "📦 <b>Other stacks (1)</b>\n\n"
+        "• <b>SDET</b> — Upwind\n"
+        '🛠 Selenide, Java · <a href="https://djinni.co/jobs/4-sdet/">Djinni</a>\n\n'
         "Filtered out: 2 senior/lead · 1 duplicates")
 
 
@@ -38,7 +43,7 @@ def test_render_empty_day_with_warning():
 def test_render_escapes_html():
     (msg,) = render([card(title="Manual & AI <Automation> QA", company="A&B", role="manual", level="middle")],
                     {}, [], date(2026, 11, 23))
-    assert "<b>Manual &amp; AI &lt;Automation&gt; QA</b> — A&amp;B" in msg
+    assert "<b>Manual &amp; AI &lt;Automation&gt; QA</b>\nA&amp;B · Middle\n" in msg
 
 
 def test_render_escapes_url():
@@ -59,27 +64,51 @@ def test_render_splits_long_brief_between_cards():
 
 def test_render_years_formats():
     def line(years):
-        (msg,) = render([card(role="manual", years=years, location="Remote")], {}, [], date(2026, 11, 23))
-        return next(l for l in msg.split("\n") if l.startswith("   ") and "<a" not in l)
+        (msg,) = render([card(role="manual", years=years, company="Foo")], {}, [], date(2026, 11, 23))
+        return next(l for l in msg.split("\n") if l.startswith("Foo"))
 
-    assert line((2.0, 2.0)) == "   Remote · 2 yrs"
-    assert line((1, 3)) == "   Remote · 1–3 yrs"
-    assert line((1.5, 1.5)) == "   Remote · 1.5 yrs"
-    assert line((5, float("inf"))) == "   Remote · 5+ yrs"
-    assert line(None) == "   Remote"
+    assert line((2.0, 2.0)) == "Foo · Middle · 2 yrs"
+    assert line((1, 3)) == "Foo · Middle · 1–3 yrs"
+    assert line((1.5, 1.5)) == "Foo · Middle · 1.5 yrs"
+    assert line((5, float("inf"))) == "Foo · Middle · 5+ yrs"
+    assert line(None) == "Foo · Middle"
 
 
 def test_render_skips_empty_details_and_company():
     (msg,) = render([card(role="manual", company="", level="junior")], {}, [], date(2026, 11, 23))
-    assert "1. <b>QA Engineer</b> · Junior\n   <a" in msg
+    assert "1. <b>QA Engineer</b>\nJunior\n🔗 <a" in msg
 
 
-def test_render_mixed_level_label_and_unstated_other_stack():
-    mixed = card(role="manual", level="mixed")
+def test_render_card_without_company_level_or_years_has_no_empty_line():
+    (msg,) = render([card(title="Middle QA", role="manual", company="")], {}, [], date(2026, 11, 23))
+    assert "1. <b>Middle QA</b>\n🔗 <a" in msg
+
+
+def test_render_omits_level_when_the_title_names_it():
+    named = card(title="Junior/Middle AQA", company="Sombra", role="automation", level="mixed",
+                 stack=["Playwright", "Python"], stack_match=True, years=(1, 3))
+    plain = card(title="QA Engineer", company="Foo", role="manual", level="middle")
+    (msg,) = render([named, plain], {}, [], date(2026, 11, 23))
+    assert "<b>Junior/Middle AQA</b>\nSombra · 1–3 yrs\n" in msg
+    assert "<b>QA Engineer</b>\nFoo · Middle\n" in msg
+
+
+def test_render_puts_your_stack_tools_first_and_shows_five():
+    c = card(role="automation", stack=["Playwright", "Cypress", "Selenium", "WebdriverIO", "Appium", "TS", "Java"],
+             stack_match=True)
+    (msg,) = render([c], {}, [], date(2026, 11, 23))
+    assert "🛠 Playwright, TS, Cypress, Selenium, WebdriverIO\n" in msg
+
+
+def test_render_unstated_other_stack():
     other = card(role="automation", stack=[], company="Z")
-    (msg,) = render([mixed, other], {}, [], date(2026, 11, 23))
-    assert "· [mixed]\n" in msg
-    assert "· QA Engineer (stack not stated) — Z · " in msg
+    (msg,) = render([other], {}, [], date(2026, 11, 23))
+    assert "• <b>QA Engineer</b> — Z\n🛠 stack not stated · <a" in msg
+
+
+def test_render_preview_title():
+    (msg,) = render([], {}, [], date(2026, 11, 23), title="QA vacancies (preview)")
+    assert msg.startswith("🧪 QA vacancies (preview) · Mon 23 Nov · no new vacancies")
 
 
 def test_render_orders_newest_first_within_section():
@@ -97,14 +126,16 @@ def test_render_footer_order_and_english_dates():
     assert msg.startswith("🧪 QA vacancies · Mon 23 Nov")
 
 
-def test_render_other_stack_lines_are_consecutive():
+def test_render_other_stack_items_are_separated_by_a_blank_line():
     a = card(title="A", role="sdet", stack=["Java"])
-    b = card(title="B", role="automation", stack=["Python"])
+    b = card(title="B", role="automation", stack=["C#"])
     (msg,) = render([a, b], {}, [], date(2026, 11, 23))
     lines = msg.split("\n")
-    i = lines.index("<b>Other stacks (2)</b>")
-    assert lines[i + 1].startswith("· ") and lines[i + 2].startswith("· ")
-    assert lines[i + 3] == ""
+    i = lines.index("📦 <b>Other stacks (2)</b>")
+    assert lines[i + 1] == ""
+    assert lines[i + 2].startswith("• ") and lines[i + 3].startswith("🛠 ")
+    assert lines[i + 4] == ""
+    assert lines[i + 5].startswith("• ") and lines[i + 6].startswith("🛠 ")
 
 
 def test_render_other_stack_section_splits_between_lines():
