@@ -36,7 +36,7 @@ def test_render_full_brief():
 def test_render_empty_day_with_warning():
     (msg,) = render([], {}, ["Djinni: could not read feed QA (HTTP 403)"], date(2026, 11, 23))
     assert msg == ("🧪 QA vacancies · Mon 23 Nov · no new vacancies\n"
-                   "⚠️ Djinni: could not read feed QA (HTTP 403)\n\n"
+                   "⚠️ 1 problem(s) — details in the run report\n\n"
                    "Filtered out: none")
 
 
@@ -153,7 +153,7 @@ def test_render_truncates_huge_fields():
     other = card(title="O" * 5000, role="sdet", stack=["S" * 5000])
     parts = render([big, other], {}, ["W" * 5000], date(2026, 11, 23))
     assert all(len(p) <= MAX_LEN for p in parts)
-    assert "T" * 199 + "…" in parts[0] and "W" * 299 + "…" in parts[0]
+    assert "T" * 199 + "…" in parts[0] and "W" not in parts[0]
 
 
 def test_render_truncates_before_escaping():
@@ -176,11 +176,9 @@ def test_render_escape_heavy_card_stays_within_limit():
     assert all(telegram_len(p) <= MAX_LEN for p in parts)
 
 
-def test_render_caps_warnings_at_eight():
+def test_render_shows_one_problem_line_instead_of_the_warnings():
     warnings = [f"{i:02d} " + "w" * 297 for i in range(20)]
     (msg,) = render([], {}, warnings, date(2026, 11, 23))
     lines = msg.split("\n")
-    assert sum(line.startswith("⚠️ ") for line in lines) == 9
-    assert "⚠️ and 12 more warning(s)" in lines
-    assert lines.index("⚠️ and 12 more warning(s)") == 9
-    assert "⚠️ 07 " in msg and "⚠️ 08 " not in msg
+    assert lines[1] == "⚠️ 20 problem(s) — details in the run report"
+    assert "www" not in msg

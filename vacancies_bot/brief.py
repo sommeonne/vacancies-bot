@@ -9,8 +9,6 @@ from vacancies_bot.models import Classified, Level, Role
 
 MAX_LEN = 4096
 MAX_FIELD = 200  # longest title, company, location, salary or stack text
-MAX_WARNING = 300
-MAX_WARNINGS = 8
 MAX_STACK = 5  # stack items shown on a card
 TITLE = "QA vacancies"
 YOUR_STACK = ("Playwright", "pytest", "TS", "JS", "Python")  # shown first on a card
@@ -40,6 +38,10 @@ def telegram_len(html_text: str) -> int:
     """Length Telegram counts for a message: tags removed, entities decoded, UTF-16 code units."""
     plain = unescape(_TAG.sub("", html_text))
     return len(plain.encode("utf-16-le")) // 2
+
+
+def day_text(day: date) -> str:
+    return f"{_WEEKDAYS[day.weekday()]} {day.day} {_MONTHS[day.month - 1]}"
 
 
 def _text(value: str, limit: int = MAX_FIELD) -> str:
@@ -134,12 +136,10 @@ def _pack(blocks: list[tuple[str, str]]) -> list[str]:
 def render(
     cards: list[Card], counts: dict[str, int], warnings: list[str], day: date, title: str = TITLE
 ) -> list[str]:
-    day_text = f"{_WEEKDAYS[day.weekday()]} {day.day} {_MONTHS[day.month - 1]}"
     total = f"{len(cards)} new" if cards else "no new vacancies"
-    warning_lines = [f"⚠️ {_text(w, MAX_WARNING)}" for w in warnings[:MAX_WARNINGS]]
-    if len(warnings) > MAX_WARNINGS:
-        warning_lines.append(f"⚠️ and {len(warnings) - MAX_WARNINGS} more warning(s)")
-    header = "\n".join([f"🧪 {_text(title)} · {day_text} · {total}"] + warning_lines)
+    header = f"🧪 {_text(title)} · {day_text(day)} · {total}"
+    if warnings:  # the details go in a separate run report message
+        header += f"\n⚠️ {len(warnings)} problem(s) — details in the run report"
 
     stack = _newest_first([c for c in cards if c.item.stack_match])
     manual = _newest_first([c for c in cards if not c.item.stack_match and c.item.role == Role.MANUAL])

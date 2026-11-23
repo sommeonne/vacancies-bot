@@ -1,6 +1,6 @@
 # vacancies-bot
 
-A bot that runs in GitHub Actions every 3 hours, at minute 7 (plus one extra run at 07:07 UTC). It collects new QA vacancies from DOU and Djinni and stores them in `state/state.json`. It sends one Telegram brief per day.
+A bot that runs in GitHub Actions once a day. It collects new QA vacancies from DOU and Djinni, stores them in `state/state.json`, and sends one Telegram brief.
 
 ## Filter rules
 
@@ -15,13 +15,26 @@ A bot that runs in GitHub Actions every 3 hours, at minute 7 (plus one extra run
 
 ## Schedule and state
 
-- The workflow `bot.yml` runs every 3 hours at minute 7. The 06:07 UTC run is 09:07 Kyiv time in summer (UTC+3). The extra 07:07 UTC run is 09:07 Kyiv time in winter (UTC+2).
-- The brief goes out on the first run at or after 09:00 Kyiv time.
+- The workflow `bot.yml` runs once a day at 07:07 UTC: 09:07 Kyiv time in winter (UTC+2), 10:07 in summer (UTC+3). GitHub can start a scheduled run some minutes late.
+- The brief goes out on the first run at or after 09:00 Kyiv time. A manual run before 09:00 only collects, unless you force the brief.
+- The feeds keep 2 to 25 days of vacancies, so one run per day misses nothing.
 - State lives in `state/state.json` on the `main` branch. The workflow commits it after each run.
 
-## After an alert
+## Messages and errors
 
-1. Open the run link in the alert message.
+| Message | When | What to do |
+|---|---|---|
+| 🧪 QA vacancies | every day | read it |
+| 🔧 Run report | the run had problems, for example a feed could not be read | read the list; if a problem repeats for days, open the run log |
+| ❌ Run failed (with an error and a traceback) | the bot crashed | open the run log; see "After a failure" |
+| ❌ vacancies bot: run failed (short, with step names) | a step outside the bot failed: checkout, setup, a timeout, or the state save | open the run log; see "After a failure" |
+| nothing by 11:00 Kyiv | GitHub did not start the run | open the Actions tab and start "Run workflow" |
+
+Each run also shows a summary on its run page in the Actions tab: counts, the brief status, and the problems.
+
+### After a failure
+
+1. Open the run link in the message.
 2. If the cause is temporary, start a new run with "Run workflow" (manual dispatch). Do not use "Re-run jobs".
 3. Never edit `state/state.json` by hand, unless the file is corrupt.
 

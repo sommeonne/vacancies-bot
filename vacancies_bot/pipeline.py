@@ -2,16 +2,18 @@ import functools
 import os
 import sys
 import time
+import traceback
 from collections.abc import Callable
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from vacancies_bot import http, telegram
+from vacancies_bot import http, report, telegram
 from vacancies_bot.brief import TITLE, render
 from vacancies_bot.classify import classify
 from vacancies_bot.dedupe import build_cards
 from vacancies_bot.http import FetchError
+from vacancies_bot.report import RunResult
 from vacancies_bot.sources import dou, djinni
 from vacancies_bot.state import State, load, prune, save
 
@@ -134,6 +136,16 @@ def send_brief(
     return len(parts)
 
 
+def _parts(n: int) -> str:
+    return f"sent ({n} part{'s' if n != 1 else ''})"
+
+
+def _report_problems(result: RunResult, send: Callable[[str], None], now: datetime, url: str | None) -> None:
+    if result.warnings:
+        send(report.problems_report(result, now.astimezone(KYIV), url))
+        print("Run report sent")
+
+
 def run(
     state_path: Path,
     fetch: Callable[[str], str],
@@ -141,10 +153,12 @@ def run(
     now: datetime,
     force_brief: bool = False,
     fetch_page: Callable[[str], str] | None = None,
-) -> None:
+    url: str | None = None,
+) -> RunResult:
     state = load(state_path)
     new_count = collect(state, fetch, now, fetch_page=fetch_page)
     save(state, state_path)
+    result = RunResult(new_count, len(state.pending), dict(state.counts), list(state.warnings), "")
     print(f"New vacancies this run: {new_count}")
     print(f"Pending: {len(state.pending)}")
     print("Rejected: " + (", ".join(f"{k}={v}" for k, v in sorted(state.counts.items())) or "none"))
@@ -153,9 +167,13 @@ def run(
     if force_brief or should_send_brief(now, state.last_brief_date):
         parts = send_brief(state, send, now)
         save(state, state_path)
+        result.brief = _parts(parts)
         print(f"Brief sent: {parts} part(s)")
     else:
+        result.brief = f"not due (before {BRIEF_HOUR:02d}:00 Kyiv or already sent today)"
         print("Brief not due")
+    _report_problems(result, send, now, url)
+    return result
 
 
 def run_preview(
@@ -163,12 +181,25 @@ def run_preview(
     send: Callable[[str], None],
     now: datetime,
     fetch_page: Callable[[str], str] | None = None,
-) -> None:
+    url: str | None = None,
+) -> RunResult:
     """Send a brief built from an empty state: the vacancies of the last days. Nothing is saved."""
     state = State()
     new_count = collect(state, fetch, now, fetch_page=fetch_page)
+    result = RunResult(new_count, len(state.pending), dict(state.counts), list(state.warnings), "")
     parts = send_brief(state, send, now, title=f"{TITLE} (preview)")
+    result.brief = f"preview {_parts(parts)}"
     print(f"Preview: {new_count} vacancies read, {parts} part(s) sent, state not changed")
+    _report_problems(result, send, now, url)
+    return result
+
+
+def _append_env_file(name: str, text: str) -> None:
+    """Append to a file that GitHub Actions names in an environment variable (no-op outside Actions)."""
+    path = os.environ.get(name)
+    if path:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(text)
 
 
 def main() -> int:
@@ -178,19 +209,38 @@ def main() -> int:
     if missing:
         print(f"Missing environment variable(s): {', '.join(missing)}", file=sys.stderr)
         return 2
+
     def send(text: str) -> None:
         telegram.send(token, chat_id, text)
 
+    secrets = [token, chat_id]
+    now = datetime.now(KYIV)
+    url = report.run_url(os.environ)
     fetch_page = functools.partial(http.fetch, retries=0, timeout=15)
-    if os.environ.get("PREVIEW") == "1":
-        run_preview(http.fetch, send, datetime.now(KYIV), fetch_page=fetch_page)
-        return 0
-    run(
-        STATE_PATH,
-        http.fetch,
-        send,
-        datetime.now(KYIV),
-        force_brief=os.environ.get("FORCE_BRIEF") == "1",
-        fetch_page=fetch_page,
-    )
+    try:
+        if os.environ.get("PREVIEW") == "1":
+            result = run_preview(http.fetch, send, now, fetch_page=fetch_page, url=url)
+        else:
+            result = run(
+                STATE_PATH,
+                http.fetch,
+                send,
+                now,
+                force_brief=os.environ.get("FORCE_BRIEF") == "1",
+                fetch_page=fetch_page,
+                url=url,
+            )
+    except Exception as exc:  # report every crash, then fail the step
+        print(report.redact("".join(traceback.format_exception(exc)), secrets), file=sys.stderr)
+        _append_env_file("GITHUB_STEP_SUMMARY", report.crash_summary(exc, secrets))
+        try:
+            send(report.crash_report(exc, now, url, secrets))
+        except Exception as send_exc:
+            print(report.redact(f"Could not send the crash report: {type(send_exc).__name__}: {send_exc}", secrets),
+                  file=sys.stderr)
+        else:
+            _append_env_file("GITHUB_OUTPUT", "crash_reported=true\n")  # the workflow alert step skips then
+            print("Crash report sent", file=sys.stderr)
+        return 1
+    _append_env_file("GITHUB_STEP_SUMMARY", report.step_summary(result))
     return 0

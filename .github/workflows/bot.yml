@@ -1,7 +1,7 @@
 name: bot
 on:
   schedule:
-    - cron: "7 0,3,6,7,9,12,15,18,21 * * *"   # every 3 h at minute 7 (less delay than minute 0); 06:07 UTC = 09:07 Kyiv in summer (UTC+3), 07:07 UTC = 09:07 Kyiv in winter (UTC+2)
+    - cron: "7 7 * * *"   # once a day: 07:07 UTC = 09:07 Kyiv in winter (UTC+2), 10:07 in summer (UTC+3); minute 7 has less delay than minute 0
   workflow_dispatch:
     inputs:
       force_brief:
@@ -28,6 +28,7 @@ jobs:
       - uses: actions/setup-python@v6
         with: { python-version: "3.13" }
       - name: Run bot
+        id: bot
         timeout-minutes: 8
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -36,6 +37,7 @@ jobs:
           PREVIEW: ${{ inputs.preview && '1' || '0' }}
         run: python -m vacancies_bot
       - name: Save state
+        id: save
         if: always()
         run: |
           git config user.name "vacancies-bot"
@@ -46,12 +48,17 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
       - name: Alert on failure
-        if: failure()
+        # The bot sends its own crash report. This alert covers the other failures:
+        # checkout, setup, a timeout, a failed crash report, or a failed state save.
+        if: failure() && (steps.bot.outputs.crash_reported != 'true' || steps.save.outcome == 'failure')
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          BOT_OUTCOME: ${{ steps.bot.outcome || 'did not run' }}
+          SAVE_OUTCOME: ${{ steps.save.outcome || 'did not run' }}
         run: |
+          text=$(printf '❌ vacancies bot: run failed\nRun bot: %s\nSave state: %s\n%s' "$BOT_OUTCOME" "$SAVE_OUTCOME" "$RUN_URL")
           curl -fsS -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=⚠️ vacancies bot: run failed ${RUN_URL}"
+            --data-urlencode "text=${text}"

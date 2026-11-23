@@ -14,6 +14,11 @@ from vacancies_bot.telegram import TelegramError
 EMPTY_RSS = '<?xml version="1.0"?><rss version="2.0"><channel><title>x</title></channel></rss>'
 
 
+def _briefs(sent: list[str]) -> list[str]:
+    """The brief messages only, without run reports (test fixtures have empty feeds, which are reported)."""
+    return [m for m in sent if m.startswith("🧪")]
+
+
 class FakeFetch:
     def __init__(self):
         self.urls: list[str] = []
@@ -159,7 +164,7 @@ def test_run_end_to_end(tmp_path, fake_fetch):
     sent = []
     run(tmp_path / "state.json", fake_fetch, sent.append, NOW)            # 12:00 Kyiv → brief
     run(tmp_path / "state.json", fake_fetch, sent.append, NOW)            # same day → no second brief
-    assert len(sent) == 1 and load(tmp_path / "state.json").last_brief_date == "2026-11-22"
+    assert len(_briefs(sent)) == 1 and load(tmp_path / "state.json").last_brief_date == "2026-11-22"
 
 
 def test_main_missing_secret_returns_2(monkeypatch, capsys):
@@ -190,6 +195,9 @@ def _setup_main(monkeypatch, tmp_path, fake_fetch, now_utc, force):
     monkeypatch.setattr(pipeline.telegram, "send", lambda token, chat, text: sent.append(text))
     monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "tok-SECRET")
     monkeypatch.setenv("TELEGRAM_CHAT_ID", "chat-SECRET")
+    for name in ("GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY", "GITHUB_SERVER_URL", "GITHUB_REPOSITORY",
+                 "GITHUB_RUN_ID", "PREVIEW"):
+        monkeypatch.delenv(name, raising=False)
     if force:
         monkeypatch.setenv("FORCE_BRIEF", "1")
     else:
@@ -204,7 +212,7 @@ def test_main_force_brief_sends_before_nine(monkeypatch, tmp_path, fake_fetch):
 
 def test_main_without_force_brief_waits_for_nine(monkeypatch, tmp_path, fake_fetch):
     main, sent = _setup_main(monkeypatch, tmp_path, fake_fetch, datetime(2026, 1, 15, 6, 30, tzinfo=UTC), False)
-    assert main() == 0 and sent == []
+    assert main() == 0 and _briefs(sent) == []
 
 
 def test_collect_survives_unexpected_detail_exception(fake_fetch, monkeypatch):
@@ -381,7 +389,8 @@ def test_run_hides_a_repost_with_a_new_id_on_the_next_day(tmp_path, fake_fetch):
     fake_fetch.mapping[DOU_FEEDS["all"]] = _dou_feed(["x", "QA Engineer Middle в Acme, Київ"]).replace(
         "vacancies/100/", "vacancies/999/")
     run(path, fake_fetch, sent.append, _days_later(1))
-    assert len(sent) == 2 and "Acme" not in sent[1] and "1 reposts" in sent[1]
+    briefs = _briefs(sent)
+    assert len(briefs) == 2 and "Acme" not in briefs[1] and "1 reposts" in briefs[1]
 
 
 def test_main_prints_summary_without_secrets(monkeypatch, tmp_path, fake_fetch, capsys):
@@ -391,7 +400,7 @@ def test_main_prints_summary_without_secrets(monkeypatch, tmp_path, fake_fetch, 
     out = capsys.readouterr().out
     assert "New vacancies this run:" in out and "Pending:" in out and "Rejected:" in out
     assert "Warning: DOU: could not read feed all (HTTP 500)" in out
-    assert "Brief sent: 1 part(s)" in out
+    assert "Brief sent: 1 part(s)" in out and "Run report sent" in out
     assert "tok-SECRET" not in out and "chat-SECRET" not in out
 
 
@@ -413,3 +422,68 @@ def test_main_preview_ignores_and_keeps_state(monkeypatch, tmp_path, fake_fetch,
     assert "1. <b>" in sent[0]                      # vacancies already shown appear again
     assert (tmp_path / "state.json").read_bytes() == before
     assert "state not changed" in capsys.readouterr().out
+
+
+def test_run_sends_a_report_after_the_brief_when_there_are_problems(tmp_path, fake_fetch):
+    fake_fetch.fail_prefix("https://jobs.dou.ua/", FetchError("HTTP 500"))
+    sent = []
+    result = run(tmp_path / "state.json", fake_fetch, sent.append, NOW, url="https://x.test/runs/1")
+    assert len(sent) == 2
+    assert "⚠️ 5 problem(s) — details in the run report" in sent[0]
+    assert sent[1].startswith("🔧 <b>Run report")
+    assert "DOU: could not read feed all (HTTP 500)" in sent[1] and "https://x.test/runs/1" in sent[1]
+    assert result.brief == "sent (1 part)" and len(result.warnings) == 5
+
+
+def test_run_reports_problems_even_when_no_brief_is_due(tmp_path, fake_fetch):
+    fake_fetch.fail_prefix("https://jobs.dou.ua/", FetchError("HTTP 500"))
+    sent = []
+    result = run(tmp_path / "state.json", fake_fetch, sent.append, datetime(2026, 11, 22, 5, 0, tzinfo=UTC))
+    assert len(sent) == 1 and sent[0].startswith("🔧 <b>Run report")
+    assert result.brief.startswith("not due")
+
+
+def _github_env(monkeypatch, tmp_path):
+    monkeypatch.setenv("GITHUB_SERVER_URL", "https://github.com")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    monkeypatch.setenv("GITHUB_RUN_ID", "7")
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "output"))
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "summary"))
+
+
+def test_main_reports_a_crash_to_telegram(monkeypatch, tmp_path, fake_fetch, capsys):
+    main, sent = _setup_main(monkeypatch, tmp_path, fake_fetch, NOW, False)
+    _github_env(monkeypatch, tmp_path)
+    (tmp_path / "state.json").write_text("{broken", encoding="utf-8")
+    assert main() == 1
+    assert len(sent) == 1 and sent[0].startswith("❌ <b>Run failed")
+    assert "StateError" in sent[0] and "https://github.com/o/r/actions/runs/7" in sent[0]
+    assert "tok-SECRET" not in sent[0] and "chat-SECRET" not in sent[0]
+    assert (tmp_path / "output").read_text() == "crash_reported=true\n"
+    assert "Run failed" in (tmp_path / "summary").read_text()
+    err = capsys.readouterr().err
+    assert "Traceback" in err and "tok-SECRET" not in err
+
+
+def test_main_survives_when_the_crash_report_cannot_be_sent(monkeypatch, tmp_path, fake_fetch, capsys):
+    import vacancies_bot.pipeline as pipeline
+    main, sent = _setup_main(monkeypatch, tmp_path, fake_fetch, NOW, False)
+    _github_env(monkeypatch, tmp_path)
+
+    def down(token, chat, text):
+        raise TelegramError("Telegram API error: chat not found")
+
+    monkeypatch.setattr(pipeline.telegram, "send", down)
+    (tmp_path / "state.json").write_text("{broken", encoding="utf-8")
+    assert main() == 1
+    assert not (tmp_path / "output").exists()                 # the workflow alert step must still run
+    assert "Could not send the crash report: TelegramError" in capsys.readouterr().err
+
+
+def test_main_writes_the_run_summary_for_the_actions_page(monkeypatch, tmp_path, fake_fetch):
+    main, sent = _setup_main(monkeypatch, tmp_path, fake_fetch, NOW, False)
+    _github_env(monkeypatch, tmp_path)
+    assert main() == 0
+    summary = (tmp_path / "summary").read_text()
+    assert "| New vacancies |" in summary and "| Brief | sent (1 part) |" in summary
+    assert not (tmp_path / "output").exists()
