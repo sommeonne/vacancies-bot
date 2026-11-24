@@ -156,6 +156,10 @@ def run(
     url: str | None = None,
 ) -> RunResult:
     state = load(state_path)
+    if not force_brief and state.last_brief_date == now.astimezone(KYIV).date().isoformat():
+        # a backup run: the brief went out today, so stay silent and change nothing
+        print("Brief already sent today: nothing to do")
+        return RunResult(0, len(state.pending), dict(state.counts), list(state.warnings), "already sent today")
     new_count = collect(state, fetch, now, fetch_page=fetch_page)
     save(state, state_path)
     result = RunResult(new_count, len(state.pending), dict(state.counts), list(state.warnings), "")

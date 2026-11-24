@@ -1,6 +1,6 @@
 # vacancies-bot
 
-A bot that runs in GitHub Actions once a day. It collects new QA vacancies from DOU and Djinni, stores them in `state/state.json`, and sends one Telegram brief.
+A bot that runs in GitHub Actions every morning. It collects new QA vacancies from DOU and Djinni, stores them in `state/state.json`, and sends one Telegram brief per day.
 
 ## Filter rules
 
@@ -15,8 +15,9 @@ A bot that runs in GitHub Actions once a day. It collects new QA vacancies from 
 
 ## Schedule and state
 
-- The workflow `bot.yml` runs once a day at 07:07 UTC: 09:07 Kyiv time in winter (UTC+2), 10:07 in summer (UTC+3). GitHub can start a scheduled run some minutes late.
+- The workflow `bot.yml` runs at 07:07 UTC: 09:07 Kyiv time in winter (UTC+2), 10:07 in summer (UTC+3). Two backup runs follow at 07:27 and 07:47 UTC, because GitHub can delay or drop a scheduled run.
 - The brief goes out on the first run at or after 09:00 Kyiv time. A manual run before 09:00 only collects, unless you force the brief.
+- After today's brief, a run does nothing and sends nothing. To send again, use `force_brief=true` or `preview=true`.
 - The feeds keep 2 to 25 days of vacancies, so one run per day misses nothing.
 - State lives in `state/state.json` on the `main` branch. The workflow commits it after each run.
 
@@ -28,7 +29,7 @@ A bot that runs in GitHub Actions once a day. It collects new QA vacancies from 
 | 🔧 Run report | the run had problems, for example a feed could not be read | read the list; if a problem repeats for days, open the run log |
 | ❌ Run failed (with an error and a traceback) | the bot crashed | open the run log; see "After a failure" |
 | ❌ vacancies bot: run failed (short, with step names) | a step outside the bot failed: checkout, setup, a timeout, or the state save | open the run log; see "After a failure" |
-| nothing by 11:00 Kyiv | GitHub did not start the run | open the Actions tab and start "Run workflow" |
+| nothing by 11:00 Kyiv | GitHub did not start any of the 3 runs | open the Actions tab and start "Run workflow" |
 
 Each run also shows a summary on its run page in the Actions tab: counts, the brief status, and the problems.
 

@@ -487,3 +487,25 @@ def test_main_writes_the_run_summary_for_the_actions_page(monkeypatch, tmp_path,
     summary = (tmp_path / "summary").read_text()
     assert "| New vacancies |" in summary and "| Brief | sent (1 part) |" in summary
     assert not (tmp_path / "output").exists()
+
+
+def test_run_after_todays_brief_does_nothing(tmp_path, fake_fetch, capsys):
+    path = tmp_path / "state.json"
+    sent = []
+    run(path, fake_fetch, sent.append, NOW)                      # the brief
+    before, requests = path.read_bytes(), len(fake_fetch.urls)
+    sent.clear()
+    result = run(path, fake_fetch, sent.append, NOW)             # a backup run on the same day
+    assert sent == [] and len(fake_fetch.urls) == requests       # no messages, no feed reads
+    assert path.read_bytes() == before
+    assert result.brief == "already sent today" and result.new_count == 0
+    assert "Brief already sent today: nothing to do" in capsys.readouterr().out
+
+
+def test_forced_run_after_todays_brief_still_sends(tmp_path, fake_fetch):
+    path = tmp_path / "state.json"
+    sent = []
+    run(path, fake_fetch, sent.append, NOW)
+    sent.clear()
+    run(path, fake_fetch, sent.append, NOW, force_brief=True)
+    assert len(_briefs(sent)) == 1

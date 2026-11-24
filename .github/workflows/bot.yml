@@ -1,7 +1,9 @@
 name: bot
 on:
   schedule:
-    - cron: "7 7 * * *"   # once a day: 07:07 UTC = 09:07 Kyiv in winter (UTC+2), 10:07 in summer (UTC+3); minute 7 has less delay than minute 0
+    # 07:07 UTC = 09:07 Kyiv in winter (UTC+2), 10:07 in summer (UTC+3).
+    # 07:27 and 07:47 are backups: GitHub can drop a scheduled run. After the brief, a run does nothing.
+    - cron: "7,27,47 7 * * *"
   workflow_dispatch:
     inputs:
       force_brief:
