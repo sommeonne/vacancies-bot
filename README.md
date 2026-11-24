@@ -16,6 +16,7 @@ A bot that runs in GitHub Actions every morning. It collects new QA vacancies fr
 ## Schedule and state
 
 - The workflow `bot.yml` runs at 07:07 UTC: 09:07 Kyiv time in winter (UTC+2), 10:07 in summer (UTC+3). Two backup runs follow at 07:27 and 07:47 UTC, because GitHub can delay or drop a scheduled run.
+- A backup trigger on the Mac starts the workflow at 09:55 Kyiv time and at each login. See "Backup trigger on the Mac".
 - The brief goes out on the first run at or after 09:00 Kyiv time. A manual run before 09:00 only collects, unless you force the brief.
 - After today's brief, a run does nothing and sends nothing. To send again, use `force_brief=true` or `preview=true`.
 - The feeds keep 2 to 25 days of vacancies, so one run per day misses nothing.
@@ -29,7 +30,7 @@ A bot that runs in GitHub Actions every morning. It collects new QA vacancies fr
 | 🔧 Run report | the run had problems, for example a feed could not be read | read the list; if a problem repeats for days, open the run log |
 | ❌ Run failed (with an error and a traceback) | the bot crashed | open the run log; see "After a failure" |
 | ❌ vacancies bot: run failed (short, with step names) | a step outside the bot failed: checkout, setup, a timeout, or the state save | open the run log; see "After a failure" |
-| nothing by 11:00 Kyiv | GitHub did not start any of the 3 runs | open the Actions tab and start "Run workflow" |
+| nothing by 11:00 Kyiv | GitHub did not start any of the 3 runs, and the Mac trigger did not run (Mac off) or failed | run `scripts/mac_trigger.sh status`, then start "Run workflow" in the Actions tab |
 
 Each run also shows a summary on its run page in the Actions tab: counts, the brief status, and the problems.
 
@@ -47,6 +48,19 @@ Each run also shows a summary on its run page in the Actions tab: counts, the br
 4. `gh secret set TELEGRAM_CHAT_ID -R serhiibrukaliuk/vacancies-bot` (prompts for the value).
 
 Never put a token in the README, a commit, or a log.
+
+## Backup trigger on the Mac
+
+GitHub did not start any scheduled run of this repo on 2026-11-23 and 2026-11-24. A launchd job on the Mac starts the workflow with `gh workflow run` every day at 09:55 local time and at each login. If the Mac sleeps at 09:55, the job runs when the Mac wakes. A run after today's brief does nothing, so extra runs are safe.
+
+```sh
+scripts/mac_trigger.sh install    # needs gh, logged in (gh auth status)
+scripts/mac_trigger.sh status     # loaded or not, and the last log lines
+scripts/mac_trigger.sh run-now    # start the workflow now
+scripts/mac_trigger.sh uninstall
+```
+
+Log: `~/Library/Logs/vacancies-bot-trigger.log`. The Actions tab shows these runs with the event `workflow_dispatch`. GitHub's own runs show the event `schedule`.
 
 ## Manual run
 
