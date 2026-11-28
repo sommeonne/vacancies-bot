@@ -1,9 +1,9 @@
 {
  "counts": {},
- "last_brief_date": "2026-11-27",
+ "last_brief_date": "2026-11-28",
  "last_new": {
-  "djinni": "2026-11-27",
-  "dou": "2026-11-27"
+  "djinni": "2026-11-28",
+  "dou": "2026-11-28"
  },
  "pending": [],
  "seen": {
@@ -234,6 +234,8 @@
   "djinni:860176": "2026-11-27",
   "djinni:860194": "2026-11-27",
   "djinni:860216": "2026-11-27",
+  "djinni:860245": "2026-11-28",
+  "djinni:860254": "2026-11-28",
   "dou:253064": "2026-11-23",
   "dou:296987": "2026-11-24",
   "dou:299603": "2026-11-26",
@@ -390,7 +392,8 @@
   "dou:381237": "2026-11-27",
   "dou:381270": "2026-11-27",
   "dou:381299": "2026-11-27",
-  "dou:381310": "2026-11-27"
+  "dou:381310": "2026-11-27",
+  "dou:381343": "2026-11-28"
  },
  "shown_keys": {
   "12 й оцсп|automation qa тестувальник до it підрозділу зсу": "2026-11-25",
@@ -409,6 +412,7 @@
   "bank pivdenny|general automation qa engineer java": "2026-11-23",
   "boosteroid|qa manual": "2026-11-27",
   "ciklum|automation qa engineer 4913": "2026-11-24",
+  "cikumas|quality assurance engineer": "2026-11-28",
   "come back agency|qa engineer": "2026-11-23",
   "commit offshore|aqa engineer ui automation": "2026-11-27",
   "d1|embedded qa engineer firmware": "2026-11-24",
@@ -425,6 +429,7 @@
   "everstar|qa engineer hardware embedded": "2026-11-24",
   "globallogic|manual qa engineer mobile irc307112": "2026-11-24",
   "globallogic|manual qa engineer with ai skills krakow": "2026-11-27",
+  "honeytech|general qa engineer": "2026-11-28",
   "iconic21|manual qa": "2026-11-25",
   "innotechfy|manual qa engineer web + mobile": "2026-11-27",
   "justmarkets tech|qa automation engineer web": "2026-11-26",
