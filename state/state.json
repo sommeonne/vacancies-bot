@@ -1,11 +1,234 @@
 {
- "counts": {},
+ "counts": {
+  "junior_manual": 1,
+  "over_4_years": 1,
+  "senior_lead": 2,
+  "trainee": 2
+ },
  "last_brief_date": "2026-11-30",
  "last_new": {
-  "djinni": "2026-11-30",
-  "dou": "2026-11-30"
+  "djinni": "2026-12-02",
+  "dou": "2026-12-02"
  },
- "pending": [],
+ "pending": [
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "manual",
+   "stack": [
+    "Python"
+   ],
+   "stack_match": false,
+   "vacancy": {
+    "category": null,
+    "company": "3DTECH",
+    "description": "",
+    "id": "dou:381599",
+    "location": "Київ",
+    "published": "2026-12-01T17:00:53+02:00",
+    "salary": null,
+    "source": "dou",
+    "title": "Middle QA/QC Engineer (hardware + software)",
+    "url": "https://jobs.dou.ua/companies/3d-tech/vacancies/381599/",
+    "years": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "manual",
+   "stack": [],
+   "stack_match": false,
+   "vacancy": {
+    "category": null,
+    "company": "Everstar",
+    "description": "",
+    "id": "dou:381506",
+    "location": "Київ",
+    "published": "2026-12-01T10:40:38+02:00",
+    "salary": null,
+    "source": "dou",
+    "title": "Manual QA Engineer (Hardware)",
+    "url": "https://jobs.dou.ua/companies/everstar/vacancies/381506/",
+    "years": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Playwright",
+    "Cypress",
+    "Selenium",
+    "TS",
+    "JS",
+    "Python"
+   ],
+   "stack_match": true,
+   "vacancy": {
+    "category": null,
+    "company": "AnyforSoft",
+    "description": "",
+    "id": "dou:381487",
+    "location": "remote",
+    "published": "2026-12-01T08:59:21+02:00",
+    "salary": null,
+    "source": "dou",
+    "title": "QA Automation Engineer (AI-first)",
+    "url": "https://jobs.dou.ua/companies/anyforsoft/vacancies/381487/",
+    "years": [
+     3,
+     5
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Playwright",
+    "Cypress",
+    "Selenium",
+    "Postman",
+    "TS",
+    "JS",
+    "Python"
+   ],
+   "stack_match": true,
+   "vacancy": {
+    "category": "QA",
+    "company": "Workflow",
+    "description": "",
+    "id": "djinni:860645",
+    "location": "Remote",
+    "published": "2026-12-01T16:33:40+02:00",
+    "salary": "$900–1000",
+    "source": "djinni",
+    "title": "General QA Engineer (Middle)",
+    "url": "https://djinni.co/jobs/860645-general-qa-engineer-middle/",
+    "years": [
+     3.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "manual",
+   "stack": [
+    "Postman"
+   ],
+   "stack_match": false,
+   "vacancy": {
+    "category": "QA",
+    "company": "King Group",
+    "description": "",
+    "id": "djinni:860561",
+    "location": null,
+    "published": "2026-12-01T11:51:39+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "Payment Manual QA",
+    "url": "https://djinni.co/jobs/860561-payment-manual-qa/",
+    "years": [
+     2.0,
+     2.0
+    ]
+   }
+  },
+  {
+   "level": "junior",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Playwright",
+    "pytest",
+    "Python"
+   ],
+   "stack_match": true,
+   "vacancy": {
+    "category": "QA Automation",
+    "company": "Profisea Labs2",
+    "description": "",
+    "id": "djinni:854432",
+    "location": "Remote",
+    "published": "2026-12-01T15:31:39+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "Junior QA Engineer (Manual / Automation)",
+    "url": "https://djinni.co/jobs/854432-junior-qa-engineer-manual-automation/",
+    "years": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Playwright",
+    "Cypress",
+    "JS"
+   ],
+   "stack_match": true,
+   "vacancy": {
+    "category": "QA Automation",
+    "company": "TrueGroup",
+    "description": "",
+    "id": "djinni:860567",
+    "location": "Remote",
+    "published": "2026-12-01T12:23:39+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "QA Engineer / Automation QA",
+    "url": "https://djinni.co/jobs/860567-qa-engineer-automation-qa/",
+    "years": [
+     3.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Playwright",
+    "Cypress",
+    "Appium",
+    "Postman",
+    "TS"
+   ],
+   "stack_match": true,
+   "vacancy": {
+    "category": "QA Automation",
+    "company": "Devico",
+    "description": "",
+    "id": "djinni:854902",
+    "location": "Remote",
+    "published": "2026-12-01T09:40:42+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "QA Engineer (Manual + Automation) - Web3 / Blockchain",
+    "url": "https://djinni.co/jobs/854902-qa-engineer-manual-automation-web3-blockchain/",
+    "years": [
+     3.0,
+     3.0
+    ]
+   }
+  }
+ ],
  "seen": {
   "djinni:244722": "2026-11-27",
   "djinni:326189": "2026-11-23",
@@ -44,6 +267,7 @@
   "djinni:845589": "2026-11-23",
   "djinni:846437": "2026-11-27",
   "djinni:846506": "2026-11-23",
+  "djinni:846675": "2026-12-02",
   "djinni:846701": "2026-11-23",
   "djinni:847702": "2026-11-23",
   "djinni:848356": "2026-11-23",
@@ -81,11 +305,14 @@
   "djinni:853939": "2026-11-23",
   "djinni:854007": "2026-11-23",
   "djinni:854048": "2026-11-25",
+  "djinni:854283": "2026-12-02",
+  "djinni:854432": "2026-12-02",
   "djinni:854457": "2026-11-23",
   "djinni:854568": "2026-11-27",
   "djinni:854585": "2026-11-23",
   "djinni:854597": "2026-11-24",
   "djinni:854726": "2026-11-23",
+  "djinni:854902": "2026-12-02",
   "djinni:854913": "2026-11-23",
   "djinni:854980": "2026-11-23",
   "djinni:855057": "2026-11-25",
@@ -243,6 +470,11 @@
   "djinni:860405": "2026-11-30",
   "djinni:860407": "2026-11-30",
   "djinni:860485": "2026-11-30",
+  "djinni:860544": "2026-12-02",
+  "djinni:860561": "2026-12-02",
+  "djinni:860567": "2026-12-02",
+  "djinni:860645": "2026-12-02",
+  "djinni:860666": "2026-12-02",
   "dou:253064": "2026-11-23",
   "dou:296987": "2026-11-24",
   "dou:299603": "2026-11-26",
@@ -268,6 +500,7 @@
   "dou:362838": "2026-11-25",
   "dou:363085": "2026-11-26",
   "dou:365174": "2026-11-25",
+  "dou:367318": "2026-12-02",
   "dou:367641": "2026-11-23",
   "dou:368654": "2026-11-24",
   "dou:371294": "2026-11-23",
@@ -409,7 +642,11 @@
   "dou:381413": "2026-11-30",
   "dou:381455": "2026-11-30",
   "dou:381456": "2026-11-30",
-  "dou:381458": "2026-11-30"
+  "dou:381458": "2026-11-30",
+  "dou:381487": "2026-12-02",
+  "dou:381506": "2026-12-02",
+  "dou:381512": "2026-12-02",
+  "dou:381599": "2026-12-02"
  },
  "shown_keys": {
   "12 й оцсп|automation qa тестувальник до it підрозділу зсу": "2026-11-25",
