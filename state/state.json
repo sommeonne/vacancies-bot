@@ -1,9 +1,9 @@
 {
  "counts": {},
- "last_brief_date": "2026-12-04",
+ "last_brief_date": "2026-12-05",
  "last_new": {
-  "djinni": "2026-12-04",
-  "dou": "2026-12-04"
+  "djinni": "2026-12-05",
+  "dou": "2026-12-05"
  },
  "pending": [],
  "seen": {
@@ -24,6 +24,7 @@
   "djinni:811395": "2026-11-23",
   "djinni:812748": "2026-11-24",
   "djinni:821371": "2026-11-23",
+  "djinni:822721": "2026-12-05",
   "djinni:824264": "2026-11-23",
   "djinni:827210": "2026-11-23",
   "djinni:830480": "2026-11-23",
@@ -268,6 +269,8 @@
   "djinni:861144": "2026-12-04",
   "djinni:861149": "2026-12-04",
   "djinni:861173": "2026-12-04",
+  "djinni:861204": "2026-12-05",
+  "djinni:861214": "2026-12-05",
   "dou:253064": "2026-11-23",
   "dou:296987": "2026-11-24",
   "dou:299603": "2026-11-26",
@@ -344,6 +347,8 @@
   "dou:378537": "2026-11-23",
   "dou:378581": "2026-12-03",
   "dou:378593": "2026-11-23",
+  "dou:378633": "2026-12-05",
+  "dou:378650": "2026-12-05",
   "dou:378753": "2026-11-23",
   "dou:379017": "2026-11-23",
   "dou:379288": "2026-11-23",
@@ -460,7 +465,8 @@
   "dou:381993": "2026-12-04",
   "dou:381998": "2026-12-04",
   "dou:382030": "2026-12-04",
-  "dou:382031": "2026-12-04"
+  "dou:382031": "2026-12-04",
+  "dou:382056": "2026-12-05"
  },
  "shown_keys": {
   "12 й оцсп|automation qa тестувальник до it підрозділу зсу": "2026-11-25",
@@ -505,6 +511,7 @@
   "eleven|test technician технік з тестування електроніки": "2026-11-24",
   "empat|qa engineer freelance": "2026-11-25",
   "epicentrk|qa engineer": "2026-12-03",
+  "everstar|hardware qa engineer": "2026-12-05",
   "everstar|manual qa engineer hardware": "2026-12-03",
   "everstar|qa engineer hardware embedded": "2026-11-24",
   "globallogic|manual qa engineer mobile irc307112": "2026-11-24",
@@ -540,6 +547,7 @@
   "qatestlab|strong automation qa engineer js": "2026-11-24",
   "rebbix|qa engineer ai driven for dreamlines": "2026-11-24",
   "reintech|qa automation software engineer": "2026-11-27",
+  "rocketroute|manual qa engineer web": "2026-12-05",
   "rounds|mobile qa automation engineer": "2026-11-24",
   "sensus tech|qa manual": "2026-11-27",
   "sombra|aqa": "2026-11-23",
