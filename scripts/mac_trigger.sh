@@ -10,7 +10,7 @@ set -eu
 LABEL="local.vacancies-bot.trigger"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 LOG="$HOME/Library/Logs/vacancies-bot-trigger.log"
-REPO="serhiibrukaliuk/vacancies-bot"
+REPO="sommeonne/vacancies-bot"
 HOUR=9
 MINUTE=55
 
