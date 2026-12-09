@@ -1,11 +1,407 @@
 {
- "counts": {},
+ "counts": {
+  "senior_lead": 1
+ },
  "last_brief_date": "2026-12-09",
  "last_new": {
-  "djinni": "2026-12-09",
-  "dou": "2026-12-09"
+  "djinni": "2026-12-10",
+  "dou": "2026-12-10"
  },
- "pending": [],
+ "pending": [
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "manual",
+   "stack": [],
+   "stack_match": false,
+   "vacancy": {
+    "category": null,
+    "company": "ELEKS",
+    "description": "",
+    "id": "dou:382497",
+    "location": "Київ, Львів, Івано-Франківськ, Тернопіль, remote",
+    "published": "2026-12-09T23:48:49+02:00",
+    "salary": null,
+    "source": "dou",
+    "title": "Middle Test Engineer",
+    "url": "https://jobs.dou.ua/companies/eleks/vacancies/382497/",
+    "years": null
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "manual",
+   "stack": [],
+   "stack_match": false,
+   "vacancy": {
+    "category": null,
+    "company": "Eleven",
+    "description": "",
+    "id": "dou:382491",
+    "location": "Львів",
+    "published": "2026-12-09T19:51:33+02:00",
+    "salary": null,
+    "source": "dou",
+    "title": "QA Engineer (Test Pilot)",
+    "url": "https://jobs.dou.ua/companies/eleven/vacancies/382491/",
+    "years": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "manual",
+   "stack": [],
+   "stack_match": false,
+   "vacancy": {
+    "category": null,
+    "company": "Eleven",
+    "description": "",
+    "id": "dou:382468",
+    "location": "Львів",
+    "published": "2026-12-09T17:26:33+02:00",
+    "salary": null,
+    "source": "dou",
+    "title": "QA Engineer (Embedded)",
+    "url": "https://jobs.dou.ua/companies/eleven/vacancies/382468/",
+    "years": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "manual",
+   "stack": [
+    "Postman"
+   ],
+   "stack_match": false,
+   "vacancy": {
+    "category": null,
+    "company": "Buntar Aerospace",
+    "description": "",
+    "id": "dou:382461",
+    "location": "Київ",
+    "published": "2026-12-09T16:51:36+02:00",
+    "salary": null,
+    "source": "dou",
+    "title": "Manual QA Engineer",
+    "url": "https://jobs.dou.ua/companies/buntar-aerospace/vacancies/382461/",
+    "years": [
+     3,
+     5
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "manual",
+   "stack": [
+    "Selenium",
+    "TestNG",
+    "REST-assured",
+    "Postman",
+    "Java"
+   ],
+   "stack_match": false,
+   "vacancy": {
+    "category": null,
+    "company": "Ukrainian Processing Center",
+    "description": "",
+    "id": "dou:296384",
+    "location": "Київ, remote",
+    "published": "2026-12-09T16:12:38+02:00",
+    "salary": null,
+    "source": "dou",
+    "title": "QA Manual (E-commerce)",
+    "url": "https://jobs.dou.ua/companies/ukrainskij-protsessingovyij-tsentr-upc/vacancies/296384/",
+    "years": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "manual",
+   "stack": [
+    "Postman"
+   ],
+   "stack_match": false,
+   "vacancy": {
+    "category": null,
+    "company": "CS Ltd",
+    "description": "",
+    "id": "dou:288461",
+    "location": "remote",
+    "published": "2026-12-09T15:11:54+02:00",
+    "salary": null,
+    "source": "dou",
+    "title": "Mobile QA Engineer з досвідом у FinTech сфері",
+    "url": "https://jobs.dou.ua/companies/cs-ltd/vacancies/288461/",
+    "years": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "manual",
+   "stack": [],
+   "stack_match": false,
+   "vacancy": {
+    "category": null,
+    "company": "Vyriy Industries",
+    "description": "",
+    "id": "dou:363404",
+    "location": "Київ",
+    "published": "2026-12-09T12:04:07+02:00",
+    "salary": "$2000–3500",
+    "source": "dou",
+    "title": "UAV Test Pilot (R&D)",
+    "url": "https://jobs.dou.ua/companies/vyriy-drone/vacancies/363404/",
+    "years": [
+     3,
+     5
+    ]
+   }
+  },
+  {
+   "level": "mixed",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Playwright",
+    "Postman",
+    "TS",
+    "JS"
+   ],
+   "stack_match": true,
+   "vacancy": {
+    "category": null,
+    "company": "NewGMedia",
+    "description": "",
+    "id": "dou:382406",
+    "location": "abroad",
+    "published": "2026-12-09T12:01:08+02:00",
+    "salary": null,
+    "source": "dou",
+    "title": "General QA Engineer (Middle+/Senior)",
+    "url": "https://jobs.dou.ua/companies/newgmedia/vacancies/382406/",
+    "years": null
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "manual",
+   "stack": [],
+   "stack_match": false,
+   "vacancy": {
+    "category": null,
+    "company": "VoIPTime",
+    "description": "",
+    "id": "dou:382392",
+    "location": "Львів",
+    "published": "2026-12-09T11:03:10+02:00",
+    "salary": null,
+    "source": "dou",
+    "title": "QA Engineer (Львів)",
+    "url": "https://jobs.dou.ua/companies/voiptime/vacancies/382392/",
+    "years": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "manual",
+   "stack": [],
+   "stack_match": false,
+   "vacancy": {
+    "category": "QA",
+    "company": "NDA Recruitment",
+    "description": "",
+    "id": "djinni:861847",
+    "location": null,
+    "published": "2026-12-09T18:32:32+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "Інженер з якості проектування (Quality Engineer)",
+    "url": "https://djinni.co/jobs/861847-inzhener-z-iakosti-proektuvannia-quality-engi/",
+    "years": [
+     3.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "manual",
+   "stack": [],
+   "stack_match": false,
+   "vacancy": {
+    "category": "QA",
+    "company": "NDA Recruitment",
+    "description": "",
+    "id": "djinni:861845",
+    "location": null,
+    "published": "2026-12-09T18:32:26+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "Інженер з метрології",
+    "url": "https://djinni.co/jobs/861845-inzhener-z-metrologiyi/",
+    "years": [
+     3.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "manual",
+   "stack": [
+    "Postman",
+    "k6",
+    "Python"
+   ],
+   "stack_match": false,
+   "vacancy": {
+    "category": "QA",
+    "company": "Dataforest",
+    "description": "",
+    "id": "djinni:861833",
+    "location": "Remote",
+    "published": "2026-12-09T17:20:35+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "QA Engineer",
+    "url": "https://djinni.co/jobs/861833-qa-engineer/",
+    "years": [
+     3.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "manual",
+   "stack": [],
+   "stack_match": false,
+   "vacancy": {
+    "category": "QA",
+    "company": "Formula Spin",
+    "description": "",
+    "id": "djinni:839078",
+    "location": "Remote",
+    "published": "2026-12-09T16:48:03+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "QA Manual Enginee (iGaming)",
+    "url": "https://djinni.co/jobs/839078-qa-manual-enginee-igaming/",
+    "years": [
+     3.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "k6",
+    "JS"
+   ],
+   "stack_match": false,
+   "vacancy": {
+    "category": "QA Automation",
+    "company": "DashDevs",
+    "description": "",
+    "id": "djinni:861734",
+    "location": "Remote",
+    "published": "2026-12-09T12:00:18+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "Performance Tester (with experience on FinTech projects)",
+    "url": "https://djinni.co/jobs/861734-performance-tester-with-experience-on-fintech/",
+    "years": [
+     4.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Selenium",
+    "pytest",
+    "Python"
+   ],
+   "stack_match": true,
+   "vacancy": {
+    "category": "QA Automation",
+    "company": "Zultys",
+    "description": "",
+    "id": "djinni:861724",
+    "location": "Remote",
+    "published": "2026-12-09T11:30:16+02:00",
+    "salary": "$1800–2000",
+    "source": "djinni",
+    "title": "Middle QA Automation Engineer — Telephony and Related Products",
+    "url": "https://djinni.co/jobs/861724-middle-qa-automation-engineer-telephony-and-r/",
+    "years": [
+     3.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Playwright",
+    "TS",
+    "JS",
+    "Python"
+   ],
+   "stack_match": true,
+   "vacancy": {
+    "category": "QA Automation",
+    "company": "Napster Corp",
+    "description": "",
+    "id": "djinni:861710",
+    "location": "Remote",
+    "published": "2026-12-09T10:42:06+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "QA Engineer",
+    "url": "https://djinni.co/jobs/861710-qa-engineer/",
+    "years": [
+     3.0,
+     3.0
+    ]
+   }
+  }
+ ],
  "seen": {
   "djinni:244722": "2026-11-27",
   "djinni:326189": "2026-11-23",
@@ -35,6 +431,7 @@
   "djinni:833594": "2026-11-23",
   "djinni:835184": "2026-11-23",
   "djinni:838939": "2026-11-23",
+  "djinni:839078": "2026-12-10",
   "djinni:839714": "2026-11-23",
   "djinni:840551": "2026-11-23",
   "djinni:840587": "2026-11-25",
@@ -291,7 +688,15 @@
   "djinni:861646": "2026-12-09",
   "djinni:861663": "2026-12-09",
   "djinni:861669": "2026-12-09",
+  "djinni:861710": "2026-12-10",
+  "djinni:861724": "2026-12-10",
+  "djinni:861734": "2026-12-10",
+  "djinni:861833": "2026-12-10",
+  "djinni:861845": "2026-12-10",
+  "djinni:861847": "2026-12-10",
   "dou:253064": "2026-11-23",
+  "dou:288461": "2026-12-10",
+  "dou:296384": "2026-12-10",
   "dou:296987": "2026-11-24",
   "dou:299603": "2026-11-26",
   "dou:313980": "2026-11-23",
@@ -308,6 +713,7 @@
   "dou:349431": "2026-11-23",
   "dou:349817": "2026-11-23",
   "dou:352480": "2026-11-24",
+  "dou:353814": "2026-12-10",
   "dou:353890": "2026-12-09",
   "dou:355257": "2026-11-27",
   "dou:355483": "2026-11-23",
@@ -319,6 +725,7 @@
   "dou:361981": "2026-11-23",
   "dou:362838": "2026-11-25",
   "dou:363085": "2026-11-26",
+  "dou:363404": "2026-12-10",
   "dou:365174": "2026-11-25",
   "dou:366268": "2026-12-08",
   "dou:367318": "2026-12-02",
@@ -507,7 +914,14 @@
   "dou:382320": "2026-12-09",
   "dou:382324": "2026-12-09",
   "dou:382351": "2026-12-09",
-  "dou:382363": "2026-12-09"
+  "dou:382363": "2026-12-09",
+  "dou:382392": "2026-12-10",
+  "dou:382406": "2026-12-10",
+  "dou:382452": "2026-12-10",
+  "dou:382461": "2026-12-10",
+  "dou:382468": "2026-12-10",
+  "dou:382491": "2026-12-10",
+  "dou:382497": "2026-12-10"
  },
  "shown_keys": {
   "12 й оцсп|automation qa тестувальник до it підрозділу зсу": "2026-11-25",
