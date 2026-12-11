@@ -1,229 +1,11 @@
 {
- "counts": {
-  "junior_manual": 3,
-  "senior_lead": 6
- },
- "last_brief_date": "2026-12-10",
+ "counts": {},
+ "last_brief_date": "2026-12-11",
  "last_new": {
   "djinni": "2026-12-11",
   "dou": "2026-12-11"
  },
- "pending": [
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "manual",
-   "stack": [
-    "Python",
-    "Java",
-    "C#"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": null,
-    "company": "Міністерство оборони України",
-    "description": "",
-    "id": "dou:364223",
-    "location": "Київ",
-    "published": "2026-12-10T16:56:33+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "Application Security Engineer / Penetration Tester",
-    "url": "https://jobs.dou.ua/companies/mod-of-ukraine/vacancies/364223/",
-    "years": [
-     3,
-     5
-    ]
-   }
-  },
-  {
-   "level": "unclear",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "Cypress",
-    "Appium",
-    "pytest",
-    "Postman",
-    "TS",
-    "JS",
-    "Python",
-    "Kotlin"
-   ],
-   "stack_match": true,
-   "vacancy": {
-    "category": null,
-    "company": "Mediweb",
-    "description": "",
-    "id": "dou:382562",
-    "location": "remote",
-    "published": "2026-12-10T16:14:47+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "QA Engineer (Mobile + Web, Manual + Automation), AI-assisted — Healthtech",
-    "url": "https://jobs.dou.ua/companies/mediweb/vacancies/382562/",
-    "years": null
-   }
-  },
-  {
-   "level": "unclear",
-   "reject": null,
-   "role": "manual",
-   "stack": [],
-   "stack_match": false,
-   "vacancy": {
-    "category": null,
-    "company": "White Test Lab",
-    "description": "",
-    "id": "dou:382577",
-    "location": "remote",
-    "published": "2026-12-10T15:32:23+02:00",
-    "salary": "$1000–1100",
-    "source": "dou",
-    "title": "Mobile QA Engineer (IOS&Android)",
-    "url": "https://jobs.dou.ua/companies/white-test-lab/vacancies/382577/",
-    "years": null
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "manual",
-   "stack": [
-    "Postman"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": null,
-    "company": "Shooters Global",
-    "description": "",
-    "id": "dou:319367",
-    "location": "Poland",
-    "published": "2026-12-10T12:26:33+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "Middle Mobile Manual QA ( Poland)",
-    "url": "https://jobs.dou.ua/companies/shooters-global/vacancies/319367/",
-    "years": [
-     1,
-     3
-    ]
-   }
-  },
-  {
-   "level": "unclear",
-   "reject": null,
-   "role": "manual",
-   "stack": [],
-   "stack_match": false,
-   "vacancy": {
-    "category": null,
-    "company": "PFP agency",
-    "description": "",
-    "id": "dou:382525",
-    "location": "remote",
-    "published": "2026-12-10T11:33:43+02:00",
-    "salary": "$2000–2500",
-    "source": "dou",
-    "title": "Manual QA Engineer (Mobile + AI/LLM)",
-    "url": "https://jobs.dou.ua/companies/pfp-agency/vacancies/382525/",
-    "years": null
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Selenium",
-    "REST-assured",
-    "Java"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": null,
-    "company": "Mobilunity",
-    "description": "",
-    "id": "dou:375961",
-    "location": "abroad",
-    "published": "2026-12-10T10:39:29+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "Middle QA Automation Engineer",
-    "url": "https://jobs.dou.ua/companies/mobilunity/vacancies/375961/",
-    "years": [
-     3,
-     5
-    ]
-   }
-  },
-  {
-   "level": "unclear",
-   "reject": null,
-   "role": "manual",
-   "stack": [],
-   "stack_match": false,
-   "vacancy": {
-    "category": null,
-    "company": "NDA Recruitment",
-    "description": "",
-    "id": "dou:379367",
-    "location": "Київ",
-    "published": "2026-12-10T09:34:25+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "QA Engineer (Embedded Hardware)",
-    "url": "https://jobs.dou.ua/companies/nda-recruitment/vacancies/379367/",
-    "years": null
-   }
-  },
-  {
-   "level": "mixed",
-   "reject": null,
-   "role": "manual",
-   "stack": [
-    "Python"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": null,
-    "company": "NDA Recruitment",
-    "description": "",
-    "id": "dou:379369",
-    "location": "Київ",
-    "published": "2026-12-10T09:34:18+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "Embedded Test Engineer (Senior / Middle)",
-    "url": "https://jobs.dou.ua/companies/nda-recruitment/vacancies/379369/",
-    "years": null
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "manual",
-   "stack": [],
-   "stack_match": false,
-   "vacancy": {
-    "category": "QA",
-    "company": "Dublemint",
-    "description": "",
-    "id": "djinni:861971",
-    "location": "Remote",
-    "published": "2026-12-10T13:38:04+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "Manual QA Engineer",
-    "url": "https://djinni.co/jobs/861971-manual-qa-engineer/",
-    "years": [
-     2.0,
-     2.0
-    ]
-   }
-  }
- ],
+ "pending": [],
  "seen": {
   "djinni:244722": "2026-11-27",
   "djinni:326189": "2026-11-23",
@@ -810,6 +592,7 @@
   "dream play|qa engineer igaming": "2026-11-25",
   "dream play|qa engineer manual igaming": "2026-11-25",
   "dripify|manual qa specialist": "2026-11-26",
+  "dublemint|manual qa engineer": "2026-12-11",
   "edvantis|general qa engineer": "2026-12-08",
   "eleks|test engineer": "2026-12-10",
   "eleven|embedded qa engineer": "2026-11-24",
@@ -845,6 +628,7 @@
   "m fly|field test engineer uav": "2026-12-03",
   "m fly|hardware qa engineer": "2026-12-09",
   "m fly|software hardware qa engineer": "2026-11-23",
+  "mediweb|qa engineer mobile + web manual + automation ai assisted healthtech": "2026-12-11",
   "military tech|test pilot fixed wing": "2026-12-08",
   "mobilunity|qa automation engineer": "2026-12-04",
   "mps development|qa engineer fpv бпла": "2026-12-03",
@@ -852,7 +636,9 @@
   "n ix|general qa java": "2026-11-23",
   "n ix|mobile aqa engineer #6026": "2026-11-30",
   "napster|qa engineer": "2026-12-10",
+  "nda recruitment|embedded test engineer": "2026-12-11",
   "nda recruitment|qa embedded engineer": "2026-12-03",
+  "nda recruitment|qa engineer embedded hardware": "2026-12-11",
   "nda recruitment|qa qc embedded hardware engineer": "2026-12-03",
   "nda recruitment|інженер з метрології": "2026-12-10",
   "nda recruitment|інженер з якості проектування quality engineer": "2026-12-10",
@@ -863,6 +649,7 @@
   "oddity|qa automation engineer java playwright": "2026-11-27",
   "optiplay|manual qa engineer": "2026-11-24",
   "patrianna limited|automation qa engineer": "2026-11-23",
+  "pfp agency|manual qa engineer mobile + ai llm": "2026-12-11",
   "playtech|mathematics qa specialist": "2026-12-04",
   "plvision|python automation engineer networking 2336": "2026-11-26",
   "privatbank|general qa engineer java": "2026-12-03",
@@ -875,6 +662,7 @@
   "rocketroute|manual qa engineer web": "2026-12-05",
   "rounds|mobile qa automation engineer": "2026-11-24",
   "sensus tech|qa manual": "2026-11-27",
+  "shooters global|mobile manual qa poland": "2026-12-11",
   "sigma software|general test engineer adtech project": "2026-12-09",
   "sojo|qa engineer manual functional": "2026-12-09",
   "sombra|aqa": "2026-11-23",
@@ -895,9 +683,11 @@
   "vyriy industries|uav test pilot r d": "2026-12-10",
   "warbirds бойові птахи україни|manual qa engineer embedded uav": "2026-12-03",
   "warbirds|manual qa engineer embedded uav": "2026-12-03",
+  "white test lab|mobile qa engineer ios android": "2026-12-11",
   "workflow|general qa engineer": "2026-12-03",
   "zultys|qa automation engineer telephony and related products": "2026-12-10",
   "війська зв язку та кібербезпеки зсу|qa automation engineer зсу": "2026-11-24",
+  "міністерство оборони україни|application security engineer penetration tester": "2026-12-11",
   "нвп атлон авіа|фахівець з управління якістю та стандартизацією": "2026-11-25",
   "перший окремий медичний батальйон|qa спеціаліст": "2026-11-27",
   "центр кіберзахисту міністерства оборони україни|penetration tester": "2026-11-25",
