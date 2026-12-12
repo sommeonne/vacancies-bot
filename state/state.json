@@ -1,188 +1,11 @@
 {
- "counts": {
-  "senior_lead": 4,
-  "trainee": 2
- },
- "last_brief_date": "2026-12-11",
+ "counts": {},
+ "last_brief_date": "2026-12-12",
  "last_new": {
   "djinni": "2026-12-12",
   "dou": "2026-12-12"
  },
- "pending": [
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "manual",
-   "stack": [],
-   "stack_match": false,
-   "vacancy": {
-    "category": null,
-    "company": "Esper Bionics",
-    "description": "",
-    "id": "dou:382707",
-    "location": "remote",
-    "published": "2026-12-11T18:39:48+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "Design Quality Engineer",
-    "url": "https://jobs.dou.ua/companies/esper-bionics/vacancies/382707/",
-    "years": [
-     3,
-     5
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "manual",
-   "stack": [
-    "Python"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": null,
-    "company": "Swarmer",
-    "description": "",
-    "id": "dou:378277",
-    "location": "Варшава (Польща)",
-    "published": "2026-12-11T17:14:29+02:00",
-    "salary": "$3800–6300",
-    "source": "dou",
-    "title": "Drone Engineer — Software",
-    "url": "https://jobs.dou.ua/companies/swarmer/vacancies/378277/",
-    "years": [
-     3,
-     5
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "manual",
-   "stack": [],
-   "stack_match": false,
-   "vacancy": {
-    "category": null,
-    "company": "Everstar",
-    "description": "",
-    "id": "dou:379552",
-    "location": "Київ",
-    "published": "2026-12-11T13:40:02+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "QA Engineer (Autonomy)",
-    "url": "https://jobs.dou.ua/companies/everstar/vacancies/379552/",
-    "years": [
-     1,
-     3
-    ]
-   }
-  },
-  {
-   "level": "unclear",
-   "reject": null,
-   "role": "manual",
-   "stack": [
-    "Python"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": null,
-    "company": "Everstar",
-    "description": "",
-    "id": "dou:379558",
-    "location": "Київ",
-    "published": "2026-12-11T13:39:57+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "Embedded QA Engineer (Radars)",
-    "url": "https://jobs.dou.ua/companies/everstar/vacancies/379558/",
-    "years": null
-   }
-  },
-  {
-   "level": "junior",
-   "reject": null,
-   "role": "sdet",
-   "stack": [
-    "Selenium",
-    "JUnit",
-    "TestNG",
-    "Java"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": null,
-    "company": "Akvelon Ukraine",
-    "description": "",
-    "id": "dou:382650",
-    "location": "Харків, Львів, remote",
-    "published": "2026-12-11T13:20:31+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "Junior Java SDET",
-    "url": "https://jobs.dou.ua/companies/akvelon-ukraine/vacancies/382650/",
-    "years": [
-     1,
-     3
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "manual",
-   "stack": [
-    "Postman"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": "QA",
-    "company": "JetArt Games",
-    "description": "",
-    "id": "djinni:862109",
-    "location": null,
-    "published": "2026-12-11T12:36:06+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "Middle Manual QA Engineer",
-    "url": "https://djinni.co/jobs/862109-middle-manual-qa-engineer/",
-    "years": [
-     2.0,
-     2.0
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "TestNG",
-    "REST-assured",
-    "Java"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": "QA Automation",
-    "company": "PrivatBank",
-    "description": "",
-    "id": "djinni:862179",
-    "location": "Remote",
-    "published": "2026-12-11T16:14:06+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "Middle QA Automation Engineer (Java / API)",
-    "url": "https://djinni.co/jobs/862179-middle-qa-automation-engineer-java-api/",
-    "years": [
-     2.0,
-     2.0
-    ]
-   }
-  }
- ],
+ "pending": [],
  "seen": {
   "djinni:244722": "2026-11-27",
   "djinni:326189": "2026-11-23",
@@ -751,6 +574,7 @@
   "ajax systems|manual qa backend kyiv": "2026-11-27",
   "ajax systems|qa engineer": "2026-12-04",
   "ajax systems|wifi qa engineer": "2026-11-27",
+  "akvelon ukraine|java sdet": "2026-12-12",
   "all right|qa automation engineer": "2026-11-23",
   "alliance digital|automation qa": "2026-12-09",
   "amfg|manual qa engineer": "2026-11-23",
@@ -794,9 +618,12 @@
   "eleven|test technician технік з тестування електроніки": "2026-11-24",
   "empat|qa engineer freelance": "2026-11-25",
   "epicentrk|qa engineer": "2026-12-03",
+  "esper bionics|design quality engineer": "2026-12-12",
   "esper bionics|embedded qa engineer": "2026-12-08",
+  "everstar|embedded qa engineer radars": "2026-12-12",
   "everstar|hardware qa engineer": "2026-12-05",
   "everstar|manual qa engineer hardware": "2026-12-03",
+  "everstar|qa engineer autonomy": "2026-12-12",
   "everstar|qa engineer hardware embedded": "2026-11-24",
   "everstar|qa test automation engineer": "2026-12-08",
   "farsight vision|qa engineer": "2026-12-09",
@@ -811,6 +638,7 @@
   "infozahyst|hardware rf qa engineer": "2026-12-08",
   "innotechfy|manual qa engineer web + mobile": "2026-11-27",
   "itexpert|quality assurance engineer": "2026-12-09",
+  "jetart games|manual qa engineer": "2026-12-12",
   "justmarkets tech|qa automation engineer web": "2026-11-26",
   "justmarkets tech|qa automation mobile": "2026-11-26",
   "king group|payment manual qa": "2026-12-03",
@@ -843,6 +671,7 @@
   "playtech|mathematics qa specialist": "2026-12-04",
   "plvision|python automation engineer networking 2336": "2026-11-26",
   "privatbank|general qa engineer java": "2026-12-03",
+  "privatbank|qa automation engineer java api": "2026-12-12",
   "profisea labs2|qa engineer manual automation": "2026-12-03",
   "qatestlab|automation qa engineer js java": "2026-11-23",
   "qatestlab|strong automation qa engineer js": "2026-11-24",
@@ -858,6 +687,7 @@
   "sombra|aqa": "2026-11-23",
   "stream shake|manual qa engineer": "2026-11-25",
   "svarock|embedded qa": "2026-11-24",
+  "swarmer|drone engineer software": "2026-12-12",
   "terraforce software|manual qa us client": "2026-11-25",
   "the fourth law|qa qc engineer": "2026-11-27",
   "tireconnect|manual qa engineer integration support": "2026-11-30",
