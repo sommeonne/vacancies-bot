@@ -1,11 +1,194 @@
 {
- "counts": {},
+ "counts": {
+  "over_4_years": 2,
+  "senior_lead": 2,
+  "trainee": 2
+ },
  "last_brief_date": "2026-12-14",
  "last_new": {
-  "djinni": "2026-12-12",
-  "dou": "2026-12-12"
+  "djinni": "2026-12-15",
+  "dou": "2026-12-15"
  },
- "pending": [],
+ "pending": [
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Playwright",
+    "Postman",
+    "Python"
+   ],
+   "stack_match": true,
+   "vacancy": {
+    "category": null,
+    "company": "RouteGenie",
+    "description": "",
+    "id": "dou:382833",
+    "location": "abroad, remote",
+    "published": "2026-12-14T17:13:06+02:00",
+    "salary": null,
+    "source": "dou",
+    "title": "Manual QA Engineer",
+    "url": "https://jobs.dou.ua/companies/routegenie/vacancies/382833/",
+    "years": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Playwright",
+    "Postman",
+    "TS"
+   ],
+   "stack_match": true,
+   "vacancy": {
+    "category": null,
+    "company": "Gameinspire",
+    "description": "",
+    "id": "dou:382752",
+    "location": "remote",
+    "published": "2026-12-14T12:11:27+02:00",
+    "salary": null,
+    "source": "dou",
+    "title": "General QA Engineer",
+    "url": "https://jobs.dou.ua/companies/gameinspire/vacancies/382752/",
+    "years": [
+     3,
+     5
+    ]
+   }
+  },
+  {
+   "level": "unclear",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Playwright",
+    "TS"
+   ],
+   "stack_match": true,
+   "vacancy": {
+    "category": null,
+    "company": "Digicode",
+    "description": "",
+    "id": "dou:382743",
+    "location": "Київ, Полтава, remote",
+    "published": "2026-12-14T11:37:00+02:00",
+    "salary": null,
+    "source": "dou",
+    "title": "QA Engineer (hands-on experience in iGaming and slot game testing)",
+    "url": "https://jobs.dou.ua/companies/digicode/vacancies/382743/",
+    "years": null
+   }
+  },
+  {
+   "level": "mixed",
+   "reject": null,
+   "role": "manual",
+   "stack": [
+    "Postman",
+    "Python"
+   ],
+   "stack_match": false,
+   "vacancy": {
+    "category": "QA",
+    "company": "SQUAD",
+    "description": "",
+    "id": "djinni:842759",
+    "location": null,
+    "published": "2026-12-14T17:41:06+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "On site Junior/Middle General QA Engineer (Work from lab in Gdansk)",
+    "url": "https://djinni.co/jobs/842759-on-site-junior-middle-general-qa-engineer-wor/",
+    "years": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "automation",
+   "stack": [],
+   "stack_match": false,
+   "vacancy": {
+    "category": "QA",
+    "company": "N-iX",
+    "description": "",
+    "id": "djinni:862435",
+    "location": "Remote",
+    "published": "2026-12-14T17:41:05+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "Middle QC Engineer (#6152) with basic automation skills",
+    "url": "https://djinni.co/jobs/862435-middle-qc-engineer-6152-with-basic-automation/",
+    "years": [
+     3.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Playwright",
+    "Postman",
+    "TS"
+   ],
+   "stack_match": true,
+   "vacancy": {
+    "category": "QA Automation",
+    "company": "DevBrother",
+    "description": "",
+    "id": "djinni:862427",
+    "location": "Remote",
+    "published": "2026-12-14T17:24:12+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "AI-Native QA Engineer (FinTech infrustructure)",
+    "url": "https://djinni.co/jobs/862427-ai-native-qa-engineer-fintech-infrustructure/",
+    "years": [
+     2.0,
+     2.0
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Python"
+   ],
+   "stack_match": false,
+   "vacancy": {
+    "category": "QA Automation",
+    "company": "GlobalLogic",
+    "description": "",
+    "id": "djinni:862304",
+    "location": "Remote",
+    "published": "2026-12-14T11:21:13+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "Middle QA Engineer",
+    "url": "https://djinni.co/jobs/862304-middle-qa-engineer/",
+    "years": [
+     2.0,
+     2.0
+    ]
+   }
+  }
+ ],
  "seen": {
   "djinni:244722": "2026-11-27",
   "djinni:326189": "2026-11-23",
@@ -43,6 +226,7 @@
   "djinni:841240": "2026-11-23",
   "djinni:842177": "2026-11-23",
   "djinni:842385": "2026-11-23",
+  "djinni:842759": "2026-12-15",
   "djinni:843430": "2026-11-24",
   "djinni:844510": "2026-11-23",
   "djinni:845099": "2026-11-23",
@@ -308,6 +492,11 @@
   "djinni:862163": "2026-12-12",
   "djinni:862179": "2026-12-12",
   "djinni:862196": "2026-12-12",
+  "djinni:862304": "2026-12-15",
+  "djinni:862403": "2026-12-15",
+  "djinni:862427": "2026-12-15",
+  "djinni:862435": "2026-12-15",
+  "djinni:862444": "2026-12-15",
   "dou:253064": "2026-11-23",
   "dou:288461": "2026-12-10",
   "dou:296384": "2026-12-10",
@@ -408,6 +597,7 @@
   "dou:378633": "2026-12-05",
   "dou:378650": "2026-12-05",
   "dou:378753": "2026-11-23",
+  "dou:378800": "2026-12-15",
   "dou:378830": "2026-12-08",
   "dou:379017": "2026-11-23",
   "dou:379080": "2026-12-08",
@@ -557,7 +747,13 @@
   "dou:382668": "2026-12-12",
   "dou:382693": "2026-12-12",
   "dou:382707": "2026-12-12",
-  "dou:382720": "2026-12-12"
+  "dou:382720": "2026-12-12",
+  "dou:382743": "2026-12-15",
+  "dou:382752": "2026-12-15",
+  "dou:382778": "2026-12-15",
+  "dou:382787": "2026-12-15",
+  "dou:382823": "2026-12-15",
+  "dou:382833": "2026-12-15"
  },
  "shown_keys": {
   "12 й оцсп|automation qa тестувальник до it підрозділу зсу": "2026-11-25",
