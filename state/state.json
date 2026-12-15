@@ -1,194 +1,11 @@
 {
- "counts": {
-  "over_4_years": 2,
-  "senior_lead": 2,
-  "trainee": 2
- },
- "last_brief_date": "2026-12-14",
+ "counts": {},
+ "last_brief_date": "2026-12-15",
  "last_new": {
   "djinni": "2026-12-15",
   "dou": "2026-12-15"
  },
- "pending": [
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "Postman",
-    "Python"
-   ],
-   "stack_match": true,
-   "vacancy": {
-    "category": null,
-    "company": "RouteGenie",
-    "description": "",
-    "id": "dou:382833",
-    "location": "abroad, remote",
-    "published": "2026-12-14T17:13:06+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "Manual QA Engineer",
-    "url": "https://jobs.dou.ua/companies/routegenie/vacancies/382833/",
-    "years": [
-     1,
-     3
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "Postman",
-    "TS"
-   ],
-   "stack_match": true,
-   "vacancy": {
-    "category": null,
-    "company": "Gameinspire",
-    "description": "",
-    "id": "dou:382752",
-    "location": "remote",
-    "published": "2026-12-14T12:11:27+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "General QA Engineer",
-    "url": "https://jobs.dou.ua/companies/gameinspire/vacancies/382752/",
-    "years": [
-     3,
-     5
-    ]
-   }
-  },
-  {
-   "level": "unclear",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "TS"
-   ],
-   "stack_match": true,
-   "vacancy": {
-    "category": null,
-    "company": "Digicode",
-    "description": "",
-    "id": "dou:382743",
-    "location": "Київ, Полтава, remote",
-    "published": "2026-12-14T11:37:00+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "QA Engineer (hands-on experience in iGaming and slot game testing)",
-    "url": "https://jobs.dou.ua/companies/digicode/vacancies/382743/",
-    "years": null
-   }
-  },
-  {
-   "level": "mixed",
-   "reject": null,
-   "role": "manual",
-   "stack": [
-    "Postman",
-    "Python"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": "QA",
-    "company": "SQUAD",
-    "description": "",
-    "id": "djinni:842759",
-    "location": null,
-    "published": "2026-12-14T17:41:06+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "On site Junior/Middle General QA Engineer (Work from lab in Gdansk)",
-    "url": "https://djinni.co/jobs/842759-on-site-junior-middle-general-qa-engineer-wor/",
-    "years": [
-     1.0,
-     1.0
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "automation",
-   "stack": [],
-   "stack_match": false,
-   "vacancy": {
-    "category": "QA",
-    "company": "N-iX",
-    "description": "",
-    "id": "djinni:862435",
-    "location": "Remote",
-    "published": "2026-12-14T17:41:05+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "Middle QC Engineer (#6152) with basic automation skills",
-    "url": "https://djinni.co/jobs/862435-middle-qc-engineer-6152-with-basic-automation/",
-    "years": [
-     3.0,
-     3.0
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "Postman",
-    "TS"
-   ],
-   "stack_match": true,
-   "vacancy": {
-    "category": "QA Automation",
-    "company": "DevBrother",
-    "description": "",
-    "id": "djinni:862427",
-    "location": "Remote",
-    "published": "2026-12-14T17:24:12+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "AI-Native QA Engineer (FinTech infrustructure)",
-    "url": "https://djinni.co/jobs/862427-ai-native-qa-engineer-fintech-infrustructure/",
-    "years": [
-     2.0,
-     2.0
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Python"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": "QA Automation",
-    "company": "GlobalLogic",
-    "description": "",
-    "id": "djinni:862304",
-    "location": "Remote",
-    "published": "2026-12-14T11:21:13+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "Middle QA Engineer",
-    "url": "https://djinni.co/jobs/862304-middle-qa-engineer/",
-    "years": [
-     2.0,
-     2.0
-    ]
-   }
-  }
- ],
+ "pending": [],
  "seen": {
   "djinni:244722": "2026-11-27",
   "djinni:326189": "2026-11-23",
@@ -794,10 +611,12 @@
   "dataforest|qa engineer with ai": "2026-12-03",
   "designingit|qa manual": "2026-11-23",
   "designkey|qa automation engineer": "2026-12-09",
+  "devbrother|ai native qa engineer fintech infrustructure": "2026-12-15",
   "devcom|manual ai automation qa": "2026-11-23",
   "devico|general qa engineer web3 blockchain": "2026-11-27",
   "devico|manual mobile qa engineer ios apps": "2026-11-23",
   "devico|qa engineer manual + automation web3 blockchain": "2026-12-03",
+  "digicode|qa engineer hands on experience in igaming and slot game testing": "2026-12-15",
   "dqpt|manual automation qa engineer us working hours strong spoken english": "2026-11-30",
   "dream play|qa engineer igaming": "2026-11-25",
   "dream play|qa engineer manual igaming": "2026-11-25",
@@ -825,8 +644,10 @@
   "farsight vision|qa engineer": "2026-12-09",
   "flexifai|qa engineer manual ai assisted": "2026-12-08",
   "formula spin|qa manual enginee igaming": "2026-12-10",
+  "gameinspire|general qa engineer": "2026-12-15",
   "globallogic|manual qa engineer mobile irc307112": "2026-11-24",
   "globallogic|manual qa engineer with ai skills krakow": "2026-11-27",
+  "globallogic|qa engineer": "2026-12-15",
   "globallogic|qa manual": "2026-11-30",
   "gr8_tech|manual qa engineer with payments fintech experience": "2026-11-30",
   "honeytech|general qa engineer": "2026-11-28",
@@ -849,6 +670,7 @@
   "mspilot|quality assurance engineer": "2026-12-04",
   "n ix|general qa java": "2026-11-23",
   "n ix|mobile aqa engineer #6026": "2026-11-30",
+  "n ix|qc engineer #6152 with basic automation skills": "2026-12-15",
   "napster|qa engineer": "2026-12-10",
   "nda recruitment|embedded test engineer": "2026-12-11",
   "nda recruitment|qa embedded engineer": "2026-12-03",
@@ -876,11 +698,13 @@
   "rocketroute|manual qa engineer android": "2026-12-09",
   "rocketroute|manual qa engineer web": "2026-12-05",
   "rounds|mobile qa automation engineer": "2026-11-24",
+  "routegenie|manual qa engineer": "2026-12-15",
   "sensus tech|qa manual": "2026-11-27",
   "shooters global|mobile manual qa poland": "2026-12-11",
   "sigma software|general test engineer adtech project": "2026-12-09",
   "sojo|qa engineer manual functional": "2026-12-09",
   "sombra|aqa": "2026-11-23",
+  "squad|on site general qa engineer work from lab in gdansk": "2026-12-15",
   "stream shake|manual qa engineer": "2026-11-25",
   "svarock|embedded qa": "2026-11-24",
   "swarmer|drone engineer software": "2026-12-12",
