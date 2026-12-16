@@ -1,369 +1,11 @@
 {
- "counts": {
-  "senior_lead": 2,
-  "trainee": 1
- },
- "last_brief_date": "2026-12-15",
+ "counts": {},
+ "last_brief_date": "2026-12-16",
  "last_new": {
   "djinni": "2026-12-16",
   "dou": "2026-12-16"
  },
- "pending": [
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "manual",
-   "stack": [],
-   "stack_match": false,
-   "vacancy": {
-    "category": null,
-    "company": "talanovyti (recruitment agency)",
-    "description": "",
-    "id": "dou:382975",
-    "location": "Львів",
-    "published": "2026-12-15T18:35:22+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "Quality Control Engineer",
-    "url": "https://jobs.dou.ua/companies/talanovyti-agency/vacancies/382975/",
-    "years": [
-     1,
-     3
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "manual",
-   "stack": [],
-   "stack_match": false,
-   "vacancy": {
-    "category": null,
-    "company": "ITExpert - IT Recruitment agency",
-    "description": "",
-    "id": "dou:382974",
-    "location": "Київ",
-    "published": "2026-12-15T18:17:53+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "Quality Assurance Engineer",
-    "url": "https://jobs.dou.ua/companies/itexpert-recruitment-agency/vacancies/382974/",
-    "years": [
-     1,
-     3
-    ]
-   }
-  },
-  {
-   "level": "junior",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "Selenium",
-    "pytest",
-    "Postman",
-    "TS",
-    "Python"
-   ],
-   "stack_match": true,
-   "vacancy": {
-    "category": null,
-    "company": "WinWin.Travel",
-    "description": "",
-    "id": "dou:382955",
-    "location": "abroad, remote",
-    "published": "2026-12-15T17:25:40+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "QA Engineer (Manual or Automation)",
-    "url": "https://jobs.dou.ua/companies/winwin-travel/vacancies/382955/",
-    "years": [
-     0,
-     1
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "manual",
-   "stack": [],
-   "stack_match": false,
-   "vacancy": {
-    "category": null,
-    "company": "NDA Recruitment",
-    "description": "",
-    "id": "dou:379040",
-    "location": "Львів",
-    "published": "2026-12-15T11:53:04+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "UAV Test Pilot",
-    "url": "https://jobs.dou.ua/companies/nda-recruitment/vacancies/379040/",
-    "years": [
-     3,
-     5
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "TS",
-    "JS"
-   ],
-   "stack_match": true,
-   "vacancy": {
-    "category": null,
-    "company": "QA Madness",
-    "description": "",
-    "id": "dou:379375",
-    "location": "remote",
-    "published": "2026-12-15T11:51:18+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "General QA (Medical)",
-    "url": "https://jobs.dou.ua/companies/qamadness/vacancies/379375/",
-    "years": [
-     3,
-     5
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "Cypress",
-    "Selenium",
-    "Postman",
-    "TS",
-    "JS"
-   ],
-   "stack_match": true,
-   "vacancy": {
-    "category": null,
-    "company": "Indeema",
-    "description": "",
-    "id": "dou:382879",
-    "location": "Вроцлав (Польща)",
-    "published": "2026-12-15T11:13:04+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "Middle AQA Engineer #10971, 6-Month Contract (Wrocław Only)",
-    "url": "https://jobs.dou.ua/companies/indeema/vacancies/382879/",
-    "years": [
-     3,
-     5
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "manual",
-   "stack": [],
-   "stack_match": false,
-   "vacancy": {
-    "category": "QA",
-    "company": "TeGem",
-    "description": "",
-    "id": "djinni:847923",
-    "location": "Remote",
-    "published": "2026-12-15T23:50:16+02:00",
-    "salary": "$700–800",
-    "source": "djinni",
-    "title": "Middle Manual QA Engineer",
-    "url": "https://djinni.co/jobs/847923-middle-manual-qa-engineer/",
-    "years": [
-     1.0,
-     1.0
-    ]
-   }
-  },
-  {
-   "level": "junior",
-   "reject": null,
-   "role": "sdet",
-   "stack": [
-    "Selenium",
-    "JUnit",
-    "TestNG",
-    "Java"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": "QA Automation",
-    "company": "Akvelon",
-    "description": "",
-    "id": "djinni:862656",
-    "location": "Remote",
-    "published": "2026-12-15T18:48:16+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "Junior Java SDET",
-    "url": "https://djinni.co/jobs/862656-junior-java-sdet/",
-    "years": [
-     1.0,
-     1.0
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Selenium",
-    "Selenide",
-    "TestNG",
-    "REST-assured",
-    "Postman",
-    "Java"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": "QA Automation",
-    "company": "PrivatBank",
-    "description": "",
-    "id": "djinni:862626",
-    "location": null,
-    "published": "2026-12-15T17:08:15+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "General QA Engineer (Java)",
-    "url": "https://djinni.co/jobs/862626-general-qa-engineer-java/",
-    "years": [
-     2.0,
-     2.0
-    ]
-   }
-  },
-  {
-   "level": "junior",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "Selenium",
-    "pytest",
-    "Postman",
-    "Python"
-   ],
-   "stack_match": true,
-   "vacancy": {
-    "category": "QA Automation",
-    "company": "BTS",
-    "description": "",
-    "id": "djinni:862588",
-    "location": "Remote",
-    "published": "2026-12-15T15:12:15+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "Junior QA Engineer (Python)",
-    "url": "https://djinni.co/jobs/862588-junior-qa-engineer-python/",
-    "years": [
-     1.0,
-     1.0
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "Cypress",
-    "Selenium",
-    "k6",
-    "Python"
-   ],
-   "stack_match": true,
-   "vacancy": {
-    "category": "QA Automation",
-    "company": "GlobalLogic",
-    "description": "",
-    "id": "djinni:862585",
-    "location": "Remote",
-    "published": "2026-12-15T15:00:20+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "Python Test Automation engineer",
-    "url": "https://djinni.co/jobs/862585-python-test-automation-engineer/",
-    "years": [
-     3.0,
-     3.0
-    ]
-   }
-  },
-  {
-   "level": "mixed",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "Cypress",
-    "Selenium",
-    "k6",
-    "Python"
-   ],
-   "stack_match": true,
-   "vacancy": {
-    "category": "QA Automation",
-    "company": "GlobalLogic",
-    "description": "",
-    "id": "djinni:862583",
-    "location": "Remote",
-    "published": "2026-12-15T14:46:25+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "Middle/Senior Python Automation QA Engineer",
-    "url": "https://djinni.co/jobs/862583-middle-senior-python-automation-qa-engineer/",
-    "years": [
-     4.0,
-     4.0
-    ]
-   }
-  },
-  {
-   "level": "junior",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "Selenium",
-    "JUnit",
-    "TestNG",
-    "Postman",
-    "Java"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": "QA Automation",
-    "company": "BTS",
-    "description": "",
-    "id": "djinni:862555",
-    "location": "Remote",
-    "published": "2026-12-15T13:34:15+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "Junior QA Engineer (Java)",
-    "url": "https://djinni.co/jobs/862555-junior-qa-engineer-java/",
-    "years": [
-     1.0,
-     1.0
-    ]
-   }
-  }
- ],
+ "pending": [],
  "seen": {
   "djinni:244722": "2026-11-27",
   "djinni:326189": "2026-11-23",
@@ -962,6 +604,7 @@
   "ajax systems|qa engineer": "2026-12-04",
   "ajax systems|wifi qa engineer": "2026-11-27",
   "akvelon ukraine|java sdet": "2026-12-12",
+  "akvelon|java sdet": "2026-12-16",
   "all right|qa automation engineer": "2026-11-23",
   "alliance digital|automation qa": "2026-12-09",
   "amfg|manual qa engineer": "2026-11-23",
@@ -971,6 +614,8 @@
   "bank pivdenny|general automation qa engineer java": "2026-11-23",
   "black forest systems|hardware qa engineer": "2026-11-30",
   "boosteroid|qa manual": "2026-11-27",
+  "bts|qa engineer java": "2026-12-16",
+  "bts|qa engineer python": "2026-12-16",
   "buntar aerospace|manual qa engineer": "2026-12-10",
   "buntar aerospace|test pilot fixed wing": "2026-12-03",
   "ciklum|automation qa engineer 4913": "2026-11-24",
@@ -1021,13 +666,17 @@
   "gameinspire|general qa engineer": "2026-12-15",
   "globallogic|manual qa engineer mobile irc307112": "2026-11-24",
   "globallogic|manual qa engineer with ai skills krakow": "2026-11-27",
+  "globallogic|python automation qa engineer": "2026-12-16",
+  "globallogic|python test automation engineer": "2026-12-16",
   "globallogic|qa engineer": "2026-12-15",
   "globallogic|qa manual": "2026-11-30",
   "gr8_tech|manual qa engineer with payments fintech experience": "2026-11-30",
   "honeytech|general qa engineer": "2026-11-28",
   "iconic21|manual qa": "2026-11-25",
+  "indeema|aqa engineer #10971 6 month contract wrocław only": "2026-12-16",
   "infozahyst|hardware rf qa engineer": "2026-12-08",
   "innotechfy|manual qa engineer web + mobile": "2026-11-27",
+  "itexpert it recruitment agency|quality assurance engineer": "2026-12-16",
   "itexpert|quality assurance engineer": "2026-12-09",
   "jetart games|manual qa engineer": "2026-12-12",
   "justmarkets tech|qa automation engineer web": "2026-11-26",
@@ -1050,6 +699,7 @@
   "nda recruitment|qa embedded engineer": "2026-12-03",
   "nda recruitment|qa engineer embedded hardware": "2026-12-11",
   "nda recruitment|qa qc embedded hardware engineer": "2026-12-03",
+  "nda recruitment|uav test pilot": "2026-12-16",
   "nda recruitment|інженер з метрології": "2026-12-10",
   "nda recruitment|інженер з якості проектування quality engineer": "2026-12-10",
   "newgmedia|general qa engineer +": "2026-12-10",
@@ -1065,6 +715,7 @@
   "privatbank|general qa engineer java": "2026-12-03",
   "privatbank|qa automation engineer java api": "2026-12-12",
   "profisea labs2|qa engineer manual automation": "2026-12-03",
+  "qa madness|general qa medical": "2026-12-16",
   "qatestlab|automation qa engineer js java": "2026-11-23",
   "qatestlab|strong automation qa engineer js": "2026-11-24",
   "rebbix|qa engineer ai driven for dreamlines": "2026-11-24",
@@ -1082,6 +733,8 @@
   "stream shake|manual qa engineer": "2026-11-25",
   "svarock|embedded qa": "2026-11-24",
   "swarmer|drone engineer software": "2026-12-12",
+  "talanovyti recruitment agency|quality control engineer": "2026-12-16",
+  "tegem|manual qa engineer": "2026-12-16",
   "terraforce software|manual qa us client": "2026-11-25",
   "the fourth law|qa qc engineer": "2026-11-27",
   "tireconnect|manual qa engineer integration support": "2026-11-30",
@@ -1098,6 +751,7 @@
   "warbirds бойові птахи україни|manual qa engineer embedded uav": "2026-12-03",
   "warbirds|manual qa engineer embedded uav": "2026-12-03",
   "white test lab|mobile qa engineer ios android": "2026-12-11",
+  "winwin travel|qa engineer manual or automation": "2026-12-16",
   "workflow|general qa engineer": "2026-12-03",
   "zultys|qa automation engineer telephony and related products": "2026-12-10",
   "війська зв язку та кібербезпеки зсу|qa automation engineer зсу": "2026-11-24",
