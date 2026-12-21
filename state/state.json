@@ -1,9 +1,9 @@
 {
  "counts": {},
- "last_brief_date": "2026-12-20",
+ "last_brief_date": "2026-12-21",
  "last_new": {
-  "djinni": "2026-12-20",
-  "dou": "2026-12-19"
+  "djinni": "2026-12-21",
+  "dou": "2026-12-21"
  },
  "pending": [],
  "seen": {
@@ -343,6 +343,7 @@
   "djinni:863077": "2026-12-19",
   "djinni:863093": "2026-12-19",
   "djinni:863116": "2026-12-20",
+  "djinni:863137": "2026-12-21",
   "dou:253064": "2026-11-23",
   "dou:288461": "2026-12-10",
   "dou:296384": "2026-12-10",
@@ -632,7 +633,8 @@
   "dou:383274": "2026-12-19",
   "dou:383279": "2026-12-19",
   "dou:383280": "2026-12-19",
-  "dou:383283": "2026-12-19"
+  "dou:383283": "2026-12-19",
+  "dou:383332": "2026-12-21"
  },
  "shown_keys": {
   "12 й оцсп|automation qa тестувальник до it підрозділу зсу": "2026-11-25",
@@ -769,6 +771,7 @@
   "occam industries|join occam industries field testing and engineering team": "2026-12-17",
   "oddity|qa automation engineer java playwright": "2026-11-27",
   "optiplay|manual qa engineer": "2026-11-24",
+  "paga games|qa engineer slots ai first": "2026-12-21",
   "patrianna limited|automation qa engineer": "2026-11-23",
   "pfp agency|manual qa engineer mobile + ai llm": "2026-12-11",
   "playtech|mathematics qa specialist": "2026-12-04",
