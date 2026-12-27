@@ -1,9 +1,9 @@
 {
  "counts": {},
- "last_brief_date": "2026-12-26",
+ "last_brief_date": "2026-12-27",
  "last_new": {
   "djinni": "2026-12-26",
-  "dou": "2026-12-26"
+  "dou": "2026-12-27"
  },
  "pending": [],
  "seen": {
@@ -673,14 +673,14 @@
   "dou:383710": "2026-12-25",
   "dou:383719": "2026-12-25",
   "dou:383727": "2026-12-25",
-  "dou:383731": "2026-12-26"
+  "dou:383731": "2026-12-26",
+  "dou:383740": "2026-12-27"
  },
  "shown_keys": {
   "12 тек|qa engineer + web mobile": "2026-11-27",
   "3dlook|qa engineer": "2026-11-30",
   "3dtech|qa qc engineer hardware + software": "2026-12-03",
   "414 окрема бригада безпілотних систем птахи мадяра|qa engineer": "2026-11-27",
-  "airdodge as|automation qa engineer web + mobile": "2026-11-26",
   "airunit|складальник випробувач електронного обладнання assembly test technician miltech": "2026-12-24",
   "ajax systems|device qa engineer video": "2026-12-08",
   "ajax systems|embedded hardware engineer qa device": "2026-12-18",
@@ -722,7 +722,6 @@
   "digicode|qa engineer hands on experience in igaming and slot game testing": "2026-12-15",
   "dod solution|qa engineer drone autonomy": "2026-12-25",
   "dqpt|manual automation qa engineer us working hours strong spoken english": "2026-11-30",
-  "dripify|manual qa specialist": "2026-11-26",
   "dublemint|manual qa engineer": "2026-12-11",
   "edvantis|general qa engineer": "2026-12-08",
   "eleks|test engineer": "2026-12-10",
@@ -764,8 +763,6 @@
   "itexpert it recruitment agency|quality assurance engineer": "2026-12-16",
   "itexpert|quality assurance engineer": "2026-12-09",
   "jetart games|manual qa engineer": "2026-12-12",
-  "justmarkets tech|qa automation engineer web": "2026-11-26",
-  "justmarkets tech|qa automation mobile": "2026-11-26",
   "king group|payment manual qa": "2026-12-03",
   "luxoft|manual qa sql api must": "2026-12-09",
   "m fly|field test engineer uav": "2026-12-03",
@@ -791,7 +788,6 @@
   "nektony|manual qa engineer тестування десктопних програм для macos": "2026-12-22",
   "newgmedia|general qa engineer +": "2026-12-10",
   "newgmedia|manual qa engineer +": "2026-12-19",
-  "newsoft|automation qa engineer uk project": "2026-11-26",
   "nodeart|manual qa engineer": "2026-12-18",
   "norda dynamics|qc engineer інженер з якості": "2026-12-17",
   "nutra leads|quality control affiliate support": "2026-12-24",
@@ -801,7 +797,6 @@
   "pfp agency|manual qa engineer mobile + ai llm": "2026-12-11",
   "playtech|mathematics qa specialist": "2026-12-04",
   "playtech|qa engineer gpas": "2026-12-19",
-  "plvision|python automation engineer networking 2336": "2026-11-26",
   "privatbank|general qa engineer java": "2026-12-03",
   "privatbank|qa automation engineer java api": "2026-12-12",
   "profisea labs2|qa engineer manual automation": "2026-12-03",
@@ -845,6 +840,7 @@
   "warbirds бойові птахи україни|manual qa engineer embedded uav": "2026-12-03",
   "warbirds бойові птахи україни|пілот тестувальник fpv": "2026-12-22",
   "warbirds|manual qa engineer embedded uav": "2026-12-03",
+  "weltrade|automation qa engineer": "2026-12-27",
   "white test lab|mobile qa engineer ios android": "2026-12-11",
   "winwin travel|qa engineer manual or automation": "2026-12-16",
   "workflow|general qa engineer": "2026-12-03",
@@ -853,8 +849,7 @@
   "міністерство оборони україни|application security engineer penetration tester": "2026-12-11",
   "міністерство оборони україни|qa automation engineer": "2026-12-23",
   "перший окремий медичний батальйон|qa спеціаліст": "2026-11-27",
-  "фск|інженер з експлуатації та інтеграції радіоелектронних систем реб рер радари": "2026-12-18",
-  "центр масштабування технологічних рішень|інженер з тестування програмного забезпечення": "2026-11-26"
+  "фск|інженер з експлуатації та інтеграції радіоелектронних систем реб рер радари": "2026-12-18"
  },
  "warnings": []
 }
