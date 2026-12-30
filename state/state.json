@@ -1,11 +1,122 @@
 {
- "counts": {},
+ "counts": {
+  "senior_lead": 2
+ },
  "last_brief_date": "2026-12-29",
  "last_new": {
-  "djinni": "2026-12-29",
-  "dou": "2026-12-29"
+  "djinni": "2026-12-30",
+  "dou": "2026-12-30"
  },
- "pending": [],
+ "pending": [
+  {
+   "level": "unclear",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Playwright",
+    "Cypress",
+    "Selenium",
+    "Postman",
+    "TS",
+    "C#"
+   ],
+   "stack_match": true,
+   "vacancy": {
+    "category": null,
+    "company": "IT Hoot",
+    "description": "",
+    "id": "dou:383860",
+    "location": "Хмельницький, remote",
+    "published": "2026-12-29T13:09:24+02:00",
+    "salary": null,
+    "source": "dou",
+    "title": "Automation QA Engineer (Playwright + ТypeScript)",
+    "url": "https://jobs.dou.ua/companies/ithoot/vacancies/383860/",
+    "years": null
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Playwright",
+    "Cypress",
+    "Postman"
+   ],
+   "stack_match": false,
+   "vacancy": {
+    "category": "QA Automation",
+    "company": "HiringBand",
+    "description": "",
+    "id": "djinni:863931",
+    "location": null,
+    "published": "2026-12-29T17:15:03+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "QA Engineer (Automation / Manual + API)",
+    "url": "https://djinni.co/jobs/863931-qa-engineer-automation-manual-api/",
+    "years": [
+     3.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Playwright",
+    "Cypress",
+    "Postman"
+   ],
+   "stack_match": false,
+   "vacancy": {
+    "category": "QA Automation",
+    "company": "HiringBand",
+    "description": "",
+    "id": "djinni:863930",
+    "location": "Remote",
+    "published": "2026-12-29T17:13:03+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "QA Engineer (Manual + API / Automation)",
+    "url": "https://djinni.co/jobs/863930-qa-engineer-manual-api-automation/",
+    "years": [
+     3.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "level": "middle",
+   "reject": null,
+   "role": "automation",
+   "stack": [
+    "Playwright",
+    "Cypress",
+    "Postman"
+   ],
+   "stack_match": false,
+   "vacancy": {
+    "category": "QA Automation",
+    "company": "HiringBand",
+    "description": "",
+    "id": "djinni:863902",
+    "location": null,
+    "published": "2026-12-29T14:35:03+02:00",
+    "salary": null,
+    "source": "djinni",
+    "title": "QA Engineer (Manual + API / Automation)",
+    "url": "https://djinni.co/jobs/863902-qa-engineer-manual-api-automation/",
+    "years": [
+     3.0,
+     3.0
+    ]
+   }
+  }
+ ],
  "seen": {
   "djinni:244722": "2026-11-27",
   "djinni:326189": "2026-11-23",
@@ -368,6 +479,10 @@
   "djinni:863772": "2026-12-29",
   "djinni:863819": "2026-12-29",
   "djinni:863852": "2026-12-29",
+  "djinni:863902": "2026-12-30",
+  "djinni:863914": "2026-12-30",
+  "djinni:863930": "2026-12-30",
+  "djinni:863931": "2026-12-30",
   "dou:253064": "2026-11-23",
   "dou:270293": "2026-12-22",
   "dou:288461": "2026-12-10",
@@ -687,7 +802,9 @@
   "dou:383812": "2026-12-29",
   "dou:383816": "2026-12-29",
   "dou:383833": "2026-12-29",
-  "dou:383834": "2026-12-29"
+  "dou:383834": "2026-12-29",
+  "dou:383860": "2026-12-30",
+  "dou:383861": "2026-12-30"
  },
  "shown_keys": {
   "3dlook|qa engineer": "2026-11-30",
