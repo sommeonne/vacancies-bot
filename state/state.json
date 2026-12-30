@@ -1,122 +1,11 @@
 {
- "counts": {
-  "senior_lead": 2
- },
- "last_brief_date": "2026-12-29",
+ "counts": {},
+ "last_brief_date": "2026-12-30",
  "last_new": {
   "djinni": "2026-12-30",
   "dou": "2026-12-30"
  },
- "pending": [
-  {
-   "level": "unclear",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "Cypress",
-    "Selenium",
-    "Postman",
-    "TS",
-    "C#"
-   ],
-   "stack_match": true,
-   "vacancy": {
-    "category": null,
-    "company": "IT Hoot",
-    "description": "",
-    "id": "dou:383860",
-    "location": "Хмельницький, remote",
-    "published": "2026-12-29T13:09:24+02:00",
-    "salary": null,
-    "source": "dou",
-    "title": "Automation QA Engineer (Playwright + ТypeScript)",
-    "url": "https://jobs.dou.ua/companies/ithoot/vacancies/383860/",
-    "years": null
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "Cypress",
-    "Postman"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": "QA Automation",
-    "company": "HiringBand",
-    "description": "",
-    "id": "djinni:863931",
-    "location": null,
-    "published": "2026-12-29T17:15:03+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "QA Engineer (Automation / Manual + API)",
-    "url": "https://djinni.co/jobs/863931-qa-engineer-automation-manual-api/",
-    "years": [
-     3.0,
-     3.0
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "Cypress",
-    "Postman"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": "QA Automation",
-    "company": "HiringBand",
-    "description": "",
-    "id": "djinni:863930",
-    "location": "Remote",
-    "published": "2026-12-29T17:13:03+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "QA Engineer (Manual + API / Automation)",
-    "url": "https://djinni.co/jobs/863930-qa-engineer-manual-api-automation/",
-    "years": [
-     3.0,
-     3.0
-    ]
-   }
-  },
-  {
-   "level": "middle",
-   "reject": null,
-   "role": "automation",
-   "stack": [
-    "Playwright",
-    "Cypress",
-    "Postman"
-   ],
-   "stack_match": false,
-   "vacancy": {
-    "category": "QA Automation",
-    "company": "HiringBand",
-    "description": "",
-    "id": "djinni:863902",
-    "location": null,
-    "published": "2026-12-29T14:35:03+02:00",
-    "salary": null,
-    "source": "djinni",
-    "title": "QA Engineer (Manual + API / Automation)",
-    "url": "https://djinni.co/jobs/863902-qa-engineer-manual-api-automation/",
-    "years": [
-     3.0,
-     3.0
-    ]
-   }
-  }
- ],
+ "pending": [],
  "seen": {
   "djinni:244722": "2026-11-27",
   "djinni:326189": "2026-11-23",
@@ -874,10 +763,13 @@
   "globallogic|qa manual": "2026-11-30",
   "gr8_tech|manual qa engineer with payments fintech experience": "2026-11-30",
   "gr8_tech|qa engineer with payment fintech experience": "2026-12-29",
+  "hiringband|qa engineer automation manual + api": "2026-12-30",
+  "hiringband|qa engineer manual + api automation": "2026-12-30",
   "indeema|aqa engineer #10971 6 month contract wrocław only": "2026-12-16",
   "infozahyst|hardware rf qa engineer": "2026-12-08",
   "interactive online technologies|qa automation engineer": "2026-12-25",
   "iqonex|qa automation engineer ai assisted testing": "2026-12-18",
+  "it hoot|automation qa engineer playwright + тypescript": "2026-12-30",
   "itexpert it recruitment agency|quality assurance engineer": "2026-12-16",
   "itexpert|quality assurance engineer": "2026-12-09",
   "jetart games|manual qa engineer": "2026-12-12",
