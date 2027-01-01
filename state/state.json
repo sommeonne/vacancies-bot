@@ -1,9 +1,9 @@
 {
  "counts": {},
- "last_brief_date": "2026-12-31",
+ "last_brief_date": "2027-01-01",
  "last_new": {
   "djinni": "2026-12-31",
-  "dou": "2026-12-31"
+  "dou": "2027-01-01"
  },
  "pending": [],
  "seen": {
@@ -517,6 +517,7 @@
   "dou:379837": "2026-11-23",
   "dou:379907": "2026-11-23",
   "dou:379916": "2026-11-23",
+  "dou:379954": "2027-01-01",
   "dou:380006": "2026-11-23",
   "dou:380031": "2026-11-23",
   "dou:380104": "2026-11-23",
@@ -703,7 +704,8 @@
   "dou:383930": "2026-12-31",
   "dou:383934": "2026-12-31",
   "dou:383935": "2026-12-31",
-  "dou:383975": "2026-12-31"
+  "dou:383975": "2026-12-31",
+  "dou:383987": "2027-01-01"
  },
  "shown_keys": {
   "3dtech|qa qc engineer hardware + software": "2026-12-03",
@@ -832,6 +834,7 @@
   "softsvit|qa support specialist": "2026-12-17",
   "sojo|qa engineer manual functional": "2026-12-09",
   "squad|on site general qa engineer work from lab in gdansk": "2026-12-15",
+  "stark defence|flight test mechanical engineer all genders": "2027-01-01",
   "stark defence|uav test operator all genders": "2026-12-22",
   "stark defence|uav test pilot all genders": "2026-12-19",
   "stellarstech|strong js aqa engineer": "2026-12-25",
