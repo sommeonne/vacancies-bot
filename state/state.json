@@ -1,9 +1,9 @@
 {
  "counts": {},
- "last_brief_date": "2027-01-01",
+ "last_brief_date": "2027-01-02",
  "last_new": {
   "djinni": "2026-12-31",
-  "dou": "2027-01-01"
+  "dou": "2027-01-02"
  },
  "pending": [],
  "seen": {
@@ -405,6 +405,7 @@
   "dou:356141": "2026-12-11",
   "dou:357512": "2026-12-25",
   "dou:358551": "2026-12-04",
+  "dou:358854": "2027-01-02",
   "dou:359676": "2026-11-23",
   "dou:361120": "2026-12-08",
   "dou:361173": "2026-12-19",
@@ -863,6 +864,7 @@
   "white test lab|mobile qa engineer ios android": "2026-12-11",
   "winwin travel|qa engineer manual or automation": "2026-12-16",
   "workflow|general qa engineer": "2026-12-03",
+  "yalantis|embedded qa engineer warsaw": "2027-01-02",
   "zeeks|qa engineer": "2026-12-17",
   "zultys|qa automation engineer telephony and related products": "2026-12-10",
   "міністерство оборони україни|application security engineer penetration tester": "2026-12-11",
